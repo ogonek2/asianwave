@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Дозволяємо Google і іншим пошуковим системам індексувати сайт
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "index, follow"
+</IfModule>
+
+# Перенаправлення до каталогу public
+RewriteRule ^$ public/ [L]
+RewriteRule (.*) public/$1 [L]
