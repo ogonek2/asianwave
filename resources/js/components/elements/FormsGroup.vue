@@ -8,9 +8,22 @@
                         Ви можете подати свою заявку на виступ тут:
                     </p>
                 </div>
-                <div class="group-items">
+                <div v-if="forms.length === 0" class="text empty-page" style="text-align: left; padding: 25px 0">
+                    <h1 class="t-t-h">
+                        НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ
+                    </h1>
+                    <p>
+                        *Стежте за новинами у нашому <a
+                            href="https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt"
+                            target="_blank">інстаграмі</a> чи на <a href="/news">сайті</a>
+                    </p>
+                </div>
+                <div v-else class="group-items">
                     <div class="item" v-for="(item, index) in forms" :key="item.id">
+                        <div class="card-border"></div>
+                        <div class="card-glow"></div>
                         <div class="backdrop"></div>
+                        <div class="card-tech-lines"></div>
                         <div class="el-text">
                             <h1 v-html="formatText(item.title)"></h1>
                             <a :href="item.link" style="margin-top: 10px;" target="_blank">
@@ -30,21 +43,23 @@
 </template>
 
 <script>
-import { computed } from 'vue'
-
 export default {
     name: 'FormsGroup',
-    setup() {
-        const forms = computed(() => window.__APP_DATA__?.FormsParticipantsCategory || []);
-
-        const formatText = (text) => {
+    data() {
+        return {
+            forms: []
+        }
+    },
+    created() {
+        // Делаем данные реактивными
+        this.forms = (window.__APP_DATA__ && window.__APP_DATA__.FormsParticipantsCategory) 
+            ? window.__APP_DATA__.FormsParticipantsCategory 
+            : [];
+    },
+    methods: {
+        formatText(text) {
             if (!text) return '';
             return text.trim().replace(/\s+/g, '<br>');
-        };
-
-        return {
-            forms,
-            formatText
         }
     }
 }

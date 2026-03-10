@@ -47,27 +47,29 @@
 </template>
 
 <script>
-import { computed } from 'vue'
-
 export default {
     name: 'Schedules',
-    setup() {
-        const schedules = computed(() => window.__APP_DATA__?.Schedule || []);
-
-        const groupedByDay = computed(() => {
+    data() {
+        return {
+            schedules: []
+        }
+    },
+    created() {
+        // Делаем данные реактивными
+        this.schedules = (window.__APP_DATA__ && window.__APP_DATA__.Schedule) 
+            ? window.__APP_DATA__.Schedule 
+            : [];
+    },
+    computed: {
+        groupedByDay() {
             const map = {};
-            for (const item of schedules.value) {
+            for (const item of this.schedules) {
                 if (!map[item.day]) {
                     map[item.day] = [];
                 }
                 map[item.day].push(item);
             }
             return map;
-        });
-
-        return {
-            groupedByDay,
-            schedules
         }
     }
 }

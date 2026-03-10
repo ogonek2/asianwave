@@ -20,6 +20,7 @@
 
 <body>
     <div id="app">
+        <preloader-section v-if="showPreloader" @loaded="hidePreloader"></preloader-section>
         <navigator-section></navigator-section>
         @yield('sections')
     </div>

@@ -7,38 +7,33 @@
                         Магазини
                     </h1>
                 </div>
-                <div class="elements">
-                    <div class="element">
-                        <img src="/storage/source/partners/LOGO-5.png" alt="">
+                <div v-if="shops.length === 0" class="text empty-page" style="text-align: left; padding: 25px 0">
+                    <h1 class="t-t-h">
+                        НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ
+                    </h1>
+                    <p>
+                        *Стежте за новинами у нашому <a
+                            href="https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt"
+                            target="_blank">інстаграмі</a> чи на <a href="/news">сайті</a>
+                    </p>
+                </div>
+                <div v-else class="elements">
+                    <div class="element" v-for="(item, index) in shops" :key="item.id">
+                        <img :src="`/storage/${item.banner || 'source/partners/default.png'}`" 
+                             :alt="item.name"
+                             loading="lazy"
+                             @error="handleImageError"
+                             @load="handleImageLoad">
                         <div class="tt">
-                            <h1>
-                                MEOWMATRIX
-                            </h1>
-                            <p>
-                                IT-АГЕНЦІЯ
-                            </p>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <img src="/storage/source/partners/lg1.png" alt="">
-                        <div class="tt">
-                            <h1>
-                                Айдол Юнікорн
-                            </h1>
-                            <p>
-                                ХТОСЬ
-                            </p>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <img src="/storage/source/partners/lg2.png" alt="">
-                        <div class="tt">
-                            <h1>
-                                Nice Guys
-                            </h1>
-                            <p>
-                                ХТОСЬ
-                            </p>
+                            <h1 v-if="item.name">{{ item.name }}</h1>
+                            <p v-if="item.description" v-html="item.description"></p>
+                            <a v-if="item.link" :href="item.link" target="_blank" style="margin-top: 10px;">
+                                <button class="cyber-button-small bg-blue fg-white">
+                                    Перейти
+                                    <span class="glitchtext">Вперед</span>
+                                    <span class="tag fg-white">AW</span>
+                                </button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -51,6 +46,27 @@
 
 <script>
 export default {
-    name: 'Partners',
+    name: 'Shops',
+    data() {
+        return {
+            shops: []
+        }
+    },
+    created() {
+        // Делаем данные реактивными
+        this.shops = (window.__APP_DATA__ && window.__APP_DATA__.Shops) 
+            ? window.__APP_DATA__.Shops 
+            : [];
+    },
+    methods: {
+        handleImageError(event) {
+            // Обработка ошибок загрузки изображений
+            event.target.style.display = 'none';
+        },
+        handleImageLoad(event) {
+            // Изображение успешно загружено
+            event.target.style.opacity = '1';
+        }
+    }
 }
 </script>

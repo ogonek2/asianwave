@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 
 class News extends Model
 {
@@ -16,6 +17,7 @@ class News extends Model
         'description',
         'content',
         'url',
+        'published_at', // Добавляем для автоматической установки текущего времени
     ];
 
     protected static function boot()
@@ -25,6 +27,30 @@ class News extends Model
         static::saving(function ($News) {
             if (empty($News->url)) {
                 $News->url = self::generateHref($News->title);
+            }
+            
+            // Автоматически устанавливаем published_at на текущее время при сохранении
+            // чтобы новость публиковалась сразу, без таймера планирования
+            // Проверяем наличие поля published_at в таблице
+            if (Schema::hasColumn($News->getTable(), 'published_at')) {
+                // Если published_at установлено на будущее, устанавливаем на текущее время
+                if (isset($News->published_at) && $News->published_at) {
+                    try {
+                        $publishedTime = is_string($News->published_at) 
+                            ? strtotime($News->published_at) 
+                            : $News->published_at->timestamp;
+                        
+                        if ($publishedTime > time()) {
+                            $News->published_at = now();
+                        }
+                    } catch (\Exception $e) {
+                        // Если ошибка, просто устанавливаем текущее время
+                        $News->published_at = now();
+                    }
+                } else {
+                    // Если не установлено, устанавливаем текущее время
+                    $News->published_at = now();
+                }
             }
         });
     }

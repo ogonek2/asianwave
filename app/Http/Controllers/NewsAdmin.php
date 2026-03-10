@@ -44,30 +44,61 @@ class NewsAdmin extends Controller
         $validator = $req->validate([
             'name' => 'required|string|max:255',
             'title' => 'required|string|max:255',
+            'banner' => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:10240', // Максимум 10MB
         ]);
 
         $compressedPath = null;
 
         if ($req->hasFile('banner')) {
-            $image = $req->file('banner');
+            try {
+                // Увеличиваем лимит памяти для обработки больших изображений
+                ini_set('memory_limit', '256M');
+                
+                $image = $req->file('banner');
+                
+                // Проверяем, что файл действительно является изображением
+                if (!$image->isValid()) {
+                    return redirect()->back()->withErrors(['banner' => 'Невірний файл зображення'])->withInput();
+                }
 
-            $img = Image::make($image->getRealPath());
+                $img = Image::make($image->getRealPath());
+                
+                // Ограничиваем максимальный размер изображения перед обработкой
+                $maxDimension = 4000; // Максимальная ширина или высота
+                
+                if ($img->width() > $maxDimension || $img->height() > $maxDimension) {
+                    $img->resize($maxDimension, $maxDimension, function ($constraint) {
+                        $constraint->aspectRatio();
+                        $constraint->upsize();
+                    });
+                }
 
-            $img->resize(1920, null, function ($constraint) {
-                $constraint->aspectRatio();
-                $constraint->upsize();
-            });
+                // Ресайзим до 1920px по ширине
+                $img->resize(1920, null, function ($constraint) {
+                    $constraint->aspectRatio();
+                    $constraint->upsize();
+                });
 
-            $fileName = uniqid() . '.webp';
-            $compressedPath = 'news/' . $fileName;
+                $fileName = uniqid() . '.webp';
+                $compressedPath = 'news/' . $fileName;
 
-            $fullDir = storage_path('app/public/news');
+                $fullDir = storage_path('app/public/news');
 
-            if (!file_exists($fullDir)) {
-                mkdir($fullDir, 0755, true);
+                if (!file_exists($fullDir)) {
+                    mkdir($fullDir, 0755, true);
+                }
+
+                // Сохраняем в формате WebP
+                $img->encode('webp', 80)->save(storage_path('app/public/' . $compressedPath));
+                
+                // Проверяем, что файл действительно сохранен
+                if (!file_exists(storage_path('app/public/' . $compressedPath))) {
+                    throw new \Exception('Не вдалося зберегти файл');
+                }
+            } catch (\Exception $e) {
+                \Log::error('News banner upload error: ' . $e->getMessage());
+                return redirect()->back()->withErrors(['banner' => 'Помилка завантаження зображення: ' . $e->getMessage()])->withInput();
             }
-
-            $img->encode('webp', 80)->save(storage_path('app/public/' . $compressedPath));
         }
 
         News::create([
@@ -119,32 +150,68 @@ class NewsAdmin extends Controller
             $validator = $req->validate([
                 'name' => 'required|string|max:255',
                 'title' => 'required|string|max:255',
+                'banner' => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:10240', // Максимум 10MB
             ]);
 
             if ($req->hasFile('banner')) {
-                $image = $req->file('banner');
+                try {
+                    // Увеличиваем лимит памяти для обработки больших изображений
+                    ini_set('memory_limit', '256M');
+                    
+                    $image = $req->file('banner');
+                    
+                    // Проверяем, что файл действительно является изображением
+                    if (!$image->isValid()) {
+                        return redirect()->back()->withErrors(['banner' => 'Невірний файл зображення'])->withInput();
+                    }
 
-                $img = Image::make($image->getRealPath());
+                    // Удаляем старый баннер, если он существует
+                    if ($getPost->banner && file_exists(storage_path('app/public/' . $getPost->banner))) {
+                        @unlink(storage_path('app/public/' . $getPost->banner));
+                    }
 
-                $img->resize(1920, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                    $constraint->upsize();
-                });
+                    $img = Image::make($image->getRealPath());
+                    
+                    // Ограничиваем максимальный размер изображения перед обработкой
+                    $maxDimension = 4000; // Максимальная ширина или высота
+                    
+                    if ($img->width() > $maxDimension || $img->height() > $maxDimension) {
+                        $img->resize($maxDimension, $maxDimension, function ($constraint) {
+                            $constraint->aspectRatio();
+                            $constraint->upsize();
+                        });
+                    }
 
-                $fileName = uniqid() . '.webp';
-                $compressedPath = 'news/' . $fileName;
+                    // Ресайзим до 1920px по ширине
+                    $img->resize(1920, null, function ($constraint) {
+                        $constraint->aspectRatio();
+                        $constraint->upsize();
+                    });
 
-                $fullDir = storage_path('app/public/news');
+                    $fileName = uniqid() . '.webp';
+                    $compressedPath = 'news/' . $fileName;
 
-                if (!file_exists($fullDir)) {
-                    mkdir($fullDir, 0755, true);
+                    $fullDir = storage_path('app/public/news');
+
+                    if (!file_exists($fullDir)) {
+                        mkdir($fullDir, 0755, true);
+                    }
+
+                    // Сохраняем в формате WebP
+                    $img->encode('webp', 80)->save(storage_path('app/public/' . $compressedPath));
+                    
+                    // Проверяем, что файл действительно сохранен
+                    if (!file_exists(storage_path('app/public/' . $compressedPath))) {
+                        throw new \Exception('Не вдалося зберегти файл');
+                    }
+
+                    $getPost->update([
+                        'banner' => $compressedPath,
+                    ]);
+                } catch (\Exception $e) {
+                    \Log::error('News banner update error: ' . $e->getMessage());
+                    return redirect()->back()->withErrors(['banner' => 'Помилка завантаження зображення: ' . $e->getMessage()])->withInput();
                 }
-
-                $img->encode('webp', 80)->save(storage_path('app/public/' . $compressedPath));
-
-                $getPost->update([
-                    'banner' => $compressedPath,
-                ]);
             }
 
             $getPost->update([

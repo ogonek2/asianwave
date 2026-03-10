@@ -5131,6 +5131,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 
@@ -5201,6 +5203,61 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -5373,6 +5430,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _elements_News_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./elements/News.vue */ "./resources/js/components/elements/News.vue");
 /* harmony import */ var _elements_Partners_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./elements/Partners.vue */ "./resources/js/components/elements/Partners.vue");
 /* harmony import */ var _elements_Organizers_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./elements/Organizers.vue */ "./resources/js/components/elements/Organizers.vue");
+/* harmony import */ var _elements_CTABlock_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./elements/CTABlock.vue */ "./resources/js/components/elements/CTABlock.vue");
+/* harmony import */ var _elements_Footer_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./elements/Footer.vue */ "./resources/js/components/elements/Footer.vue");
 //
 //
 //
@@ -5385,6 +5444,41 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
 
 
 
@@ -5400,7 +5494,9 @@ __webpack_require__.r(__webpack_exports__);
     FormsGroup: _elements_FormsGroup_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     News: _elements_News_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
     Partners: _elements_Partners_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
-    Organizers: _elements_Organizers_vue__WEBPACK_IMPORTED_MODULE_5__["default"]
+    Organizers: _elements_Organizers_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
+    CTABlock: _elements_CTABlock_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
+    Footer: _elements_Footer_vue__WEBPACK_IMPORTED_MODULE_7__["default"]
   }
 });
 
@@ -5486,17 +5582,55 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'Navigator',
   data: function data() {
     return {
-      isOpen: false
+      isOpen: false,
+      isScrolled: false,
+      navLinks: [{
+        to: '/',
+        text: 'ГОЛОВНА'
+      }, {
+        to: '/about',
+        text: 'ІНФОРМАЦІЯ'
+      }, {
+        to: '/schedule',
+        text: 'РОЗКЛАД'
+      }, {
+        to: '/news',
+        text: 'НОВИНИ'
+      }, {
+        to: '/contacts',
+        text: 'КОНТАКТИ ТА ЛОКАЦІЯ'
+      }]
     };
+  },
+  mounted: function mounted() {
+    window.addEventListener('scroll', this.handleScroll);
+  },
+  beforeDestroy: function beforeDestroy() {
+    window.removeEventListener('scroll', this.handleScroll);
   },
   methods: {
     toggleMenu: function toggleMenu() {
       this.isOpen = !this.isOpen;
+    },
+    closeMenu: function closeMenu() {
+      this.isOpen = false;
+    },
+    handleScroll: function handleScroll() {
+      this.isScrolled = window.scrollY > 50;
     }
   }
 });
@@ -5514,7 +5648,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
 //
 //
 //
@@ -5539,18 +5672,52 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'News',
-  setup: function setup() {
-    var news = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-      var _window$__APP_DATA__;
-      return ((_window$__APP_DATA__ = window.__APP_DATA__) === null || _window$__APP_DATA__ === void 0 ? void 0 : _window$__APP_DATA__.news) || [];
-    });
+  data: function data() {
     return {
-      news: news
+      news: []
     };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.news = window.__APP_DATA__ && window.__APP_DATA__.news ? window.__APP_DATA__.news : [];
+  },
+  methods: {
+    handleImageError: function handleImageError(event, item) {
+      // Если изображение не загрузилось, показываем заглушку
+      var backdrop = event.target.closest('.backdrop');
+      if (backdrop) {
+        event.target.style.display = 'none';
+        backdrop.innerHTML = "\n                    <div class=\"banner-placeholder\">\n                        <div class=\"placeholder-content\">\n                            <span class=\"placeholder-icon\">\uD83D\uDCF0</span>\n                            <span class=\"placeholder-text\">ASIAN WAVE</span>\n                        </div>\n                    </div>\n                ";
+      }
+    },
+    handleImageLoad: function handleImageLoad(event) {
+      // Изображение успешно загружено
+      event.target.style.opacity = '1';
+    }
   }
 });
 
@@ -5594,24 +5761,249 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'NewsItem',
   data: function data() {
     return {
-      news: window.__APP_DATA__ && window.__APP_DATA__.news ? window.__APP_DATA__.news : []
+      news: []
     };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.news = window.__APP_DATA__ && window.__APP_DATA__.news ? window.__APP_DATA__.news : [];
   },
   computed: {
     newsItem: function newsItem() {
       var slug = this.$route && this.$route.params ? this.$route.params.slug : null;
-      if (!slug) return null;
+      if (!slug || !this.news.length) return null;
       return this.news.find(function (n) {
         return n && n.url === slug;
       }) || null;
     },
     title: function title() {
       return this.newsItem ? this.newsItem.name : 'Новина не знайдена';
+    }
+  },
+  methods: {
+    formatDate: function formatDate(dateString) {
+      if (!dateString) return '';
+      var date = new Date(dateString);
+      var day = String(date.getDate()).padStart(2, '0');
+      var month = String(date.getMonth() + 1).padStart(2, '0');
+      var year = date.getFullYear();
+      var months = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+      return "".concat(day, " ").concat(months[date.getMonth()], " ").concat(year);
+    },
+    handleImageError: function handleImageError(event) {
+      // Если изображение не загрузилось, показываем заглушку
+      var container = event.target.closest('.hero-image');
+      if (container) {
+        event.target.style.display = 'none';
+        var placeholder = container.querySelector('.banner-placeholder');
+        if (placeholder) {
+          placeholder.style.display = 'flex';
+        }
+      }
+    },
+    handleImageLoad: function handleImageLoad(event) {
+      // Изображение успешно загружено
+      event.target.style.opacity = '1';
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'Preloader',
+  data: function data() {
+    return {
+      isLoading: true,
+      isHiding: false,
+      showTitle: false,
+      showTerminal: false,
+      progress: 0,
+      tickerTexts: ['ASIAN WAVE', 'FESTIVAL', 'KYIV', '2025', 'COSPLAY', 'K-POP', 'ANIME'],
+      terminalLines: ['Завантаження косплеерів...', 'Підтягую данні з вишки Арсака...', 'Заходжу в систему...', 'Синхронізую з базою айдолів...', 'Завантаження K-POP треків...', 'Ініціалізація фотозон...', 'Підключення до ярмарку...', 'Завантаження розкладу...', 'Підготовка сцени...', 'Система готова!'],
+      visibleLines: []
+    };
+  },
+  mounted: function mounted() {
+    this.startLoading();
+  },
+  methods: {
+    startLoading: function startLoading() {
+      var _this = this;
+      // Появление заголовка
+      setTimeout(function () {
+        _this.showTitle = true;
+      }, 300);
+
+      // Появление терминала
+      setTimeout(function () {
+        _this.showTerminal = true;
+        _this.showTerminalLines();
+      }, 800);
+
+      // Симуляция прогресса
+      this.simulateProgress();
+    },
+    showTerminalLines: function showTerminalLines() {
+      var _this2 = this;
+      this.terminalLines.forEach(function (line, index) {
+        setTimeout(function () {
+          _this2.visibleLines.push(line);
+          // Ограничиваем количество видимых строк
+          if (_this2.visibleLines.length > 5) {
+            _this2.visibleLines.shift();
+          }
+        }, index * 800);
+      });
+    },
+    simulateProgress: function simulateProgress() {
+      var _this3 = this;
+      var interval = setInterval(function () {
+        if (_this3.progress < 100) {
+          _this3.progress += Math.random() * 10 + 2;
+          if (_this3.progress > 100) _this3.progress = 100;
+        } else {
+          clearInterval(interval);
+          setTimeout(function () {
+            _this3.hidePreloader();
+          }, 500);
+        }
+      }, 150);
+    },
+    hidePreloader: function hidePreloader() {
+      var _this4 = this;
+      this.isHiding = true;
+      setTimeout(function () {
+        _this4.isLoading = false;
+        _this4.$emit('loaded');
+      }, 800);
     }
   }
 });
@@ -5702,9 +6094,329 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: 'About'
+  name: 'About',
+  mounted: function mounted() {
+    // Add random glitch effect for character
+    this.startGlitchEffect();
+  },
+  methods: {
+    startGlitchEffect: function startGlitchEffect() {
+      var characterImage = this.$el.querySelector('.character-image');
+      if (!characterImage) return;
+
+      // Random glitch effect every 3-6 seconds
+      setInterval(function () {
+        characterImage.classList.add('glitch-active');
+        setTimeout(function () {
+          characterImage.classList.remove('glitch-active');
+        }, 200);
+      }, Math.random() * 3000 + 3000);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'CTABlock',
+  props: {
+    title: {
+      type: String,
+      required: true
+    },
+    description: {
+      type: String,
+      "default": ''
+    },
+    buttonText: {
+      type: String,
+      "default": 'Дізнатися більше'
+    },
+    to: {
+      type: String,
+      "default": ''
+    },
+    externalLink: {
+      type: String,
+      "default": ''
+    },
+    icon: {
+      type: String,
+      "default": ''
+    },
+    variant: {
+      type: String,
+      "default": 'default'
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'Footer',
+  computed: {
+    currentYear: function currentYear() {
+      return new Date().getFullYear();
+    }
+  }
 });
 
 /***/ }),
@@ -5720,7 +6432,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
 //
 //
 //
@@ -5752,23 +6463,36 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'FormsGroup',
-  setup: function setup() {
-    var forms = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-      var _window$__APP_DATA__;
-      return ((_window$__APP_DATA__ = window.__APP_DATA__) === null || _window$__APP_DATA__ === void 0 ? void 0 : _window$__APP_DATA__.FormsParticipantsCategory) || [];
-    });
-    var formatText = function formatText(text) {
+  data: function data() {
+    return {
+      forms: []
+    };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.forms = window.__APP_DATA__ && window.__APP_DATA__.FormsParticipantsCategory ? window.__APP_DATA__.FormsParticipantsCategory : [];
+  },
+  methods: {
+    formatText: function formatText(text) {
       if (!text) return '';
       return text.trim().replace(/\s+/g, '<br>');
-    };
-    return {
-      forms: forms,
-      formatText: formatText
-    };
+    }
   }
 });
 
@@ -5830,9 +6554,49 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: 'Header'
+  name: 'Header',
+  data: function data() {
+    return {
+      tags: ['COSPLAY', 'K-POP', 'MUSIC', 'ЯРМАРОК', 'ФОТОЗОНИ', 'АРКАДНІ АВТОМАТИ', 'Лекції та майстер класи']
+    };
+  },
+  mounted: function mounted() {
+    this.animateCommandLines();
+  },
+  methods: {
+    animateCommandLines: function animateCommandLines() {
+      // Анимация появления командных строк
+      var lines = this.$el.querySelectorAll('.command-line');
+      lines.forEach(function (line, index) {
+        setTimeout(function () {
+          line.style.opacity = '1';
+          line.style.transform = 'translateX(0)';
+        }, 500 + index * 300);
+      });
+    }
+  }
 });
 
 /***/ }),
@@ -5840,6 +6604,264 @@ __webpack_require__.r(__webpack_exports__);
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Jury.vue?vue&type=script&lang=js&":
 /*!********************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Jury.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var swiper_bundle__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! swiper/bundle */ "./node_modules/swiper/swiper-bundle.mjs");
+/* harmony import */ var swiper_css_bundle__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! swiper/css/bundle */ "./node_modules/swiper/swiper-bundle.css");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'Jury',
+  data: function data() {
+    return {
+      jury: [],
+      swiper: null
+    };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.jury = window.__APP_DATA__ && window.__APP_DATA__.Jury ? window.__APP_DATA__.Jury : [];
+  },
+  mounted: function mounted() {
+    var _this = this;
+    if (this.jury.length > 0) {
+      this.$nextTick(function () {
+        _this.initSwiper();
+      });
+    }
+  },
+  watch: {
+    jury: function jury() {
+      var _this2 = this;
+      if (this.jury.length > 0) {
+        this.$nextTick(function () {
+          _this2.initSwiper();
+        });
+      }
+    }
+  },
+  beforeDestroy: function beforeDestroy() {
+    if (this.swiper) {
+      this.swiper.destroy();
+    }
+  },
+  methods: {
+    initSwiper: function initSwiper() {
+      var swiperContainer = this.$el.querySelector('.swiper-container');
+      if (swiperContainer && !this.swiper) {
+        this.swiper = new swiper_bundle__WEBPACK_IMPORTED_MODULE_0__["default"](swiperContainer, {
+          slidesPerView: 1,
+          spaceBetween: 20,
+          pagination: {
+            el: swiperContainer.querySelector('.swiper-pagination'),
+            clickable: true
+          }
+        });
+      }
+    },
+    getSocialLink: function getSocialLink(item, platform) {
+      if (!item) return null;
+      return item[platform] || item["social_".concat(platform)] || item["".concat(platform, "_link")] || null;
+    },
+    hasSocialLinks: function hasSocialLinks(item) {
+      var _this3 = this;
+      if (!item) return false;
+      var platforms = ['instagram', 'facebook', 'pinterest', 'twitter', 'linkedin', 'tiktok', 'youtube'];
+      return platforms.some(function (platform) {
+        return _this3.getSocialLink(item, platform);
+      });
+    },
+    handleImageError: function handleImageError(event) {
+      // Обработка ошибок загрузки изображений
+      event.target.style.display = 'none';
+    },
+    handleImageLoad: function handleImageLoad(event) {
+      // Изображение успешно загружено
+      event.target.style.opacity = '1';
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/LectureSchedules.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/LectureSchedules.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'LectureSchedules',
+  data: function data() {
+    return {
+      LectureSchedule: []
+    };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.LectureSchedule = window.__APP_DATA__ && window.__APP_DATA__.LectureSchedule ? window.__APP_DATA__.LectureSchedule : [];
+  },
+  computed: {
+    groupedByDay: function groupedByDay() {
+      var map = {};
+      var _iterator = _createForOfIteratorHelper(this.LectureSchedule),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var item = _step.value;
+          if (!map[item.day]) {
+            map[item.day] = [];
+          }
+          map[item.day].push(item);
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      return map;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/News.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/News.vue?vue&type=script&lang=js& ***!
   \********************************************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
@@ -5962,212 +6984,100 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: 'Organizers',
-  mounted: function mounted() {
-    this.initSwiper();
-  },
-  methods: {
-    initSwiper: function initSwiper() {
-      new swiper_bundle__WEBPACK_IMPORTED_MODULE_0__["default"]('.swiper-container', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true
-        }
-      });
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/LectureSchedules.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/LectureSchedules.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
-function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: 'LectureSchedules',
-  setup: function setup() {
-    var LectureSchedule = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-      var _window$__APP_DATA__;
-      return ((_window$__APP_DATA__ = window.__APP_DATA__) === null || _window$__APP_DATA__ === void 0 ? void 0 : _window$__APP_DATA__.LectureSchedule) || [];
-    });
-    var groupedByDay = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-      var map = {};
-      var _iterator = _createForOfIteratorHelper(LectureSchedule.value),
-        _step;
-      try {
-        for (_iterator.s(); !(_step = _iterator.n()).done;) {
-          var item = _step.value;
-          if (!map[item.day]) {
-            map[item.day] = [];
-          }
-          map[item.day].push(item);
-        }
-      } catch (err) {
-        _iterator.e(err);
-      } finally {
-        _iterator.f();
-      }
-      return map;
-    });
-    return {
-      groupedByDay: groupedByDay,
-      LectureSchedule: LectureSchedule
-    };
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/News.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/News.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'News',
-  setup: function setup() {
-    var news = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-      var _window$__APP_DATA__;
-      return ((_window$__APP_DATA__ = window.__APP_DATA__) === null || _window$__APP_DATA__ === void 0 ? void 0 : _window$__APP_DATA__.news) || [];
-    });
+  data: function data() {
     return {
-      news: news
+      news: [],
+      swiper: null
     };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.news = window.__APP_DATA__ && window.__APP_DATA__.news ? window.__APP_DATA__.news : [];
+  },
+  mounted: function mounted() {
+    var _this = this;
+    this.$nextTick(function () {
+      _this.initSwiper();
+    });
+  },
+  updated: function updated() {
+    var _this2 = this;
+    this.$nextTick(function () {
+      if (_this2.news.length > 0 && !_this2.swiper) {
+        _this2.initSwiper();
+      }
+    });
+  },
+  beforeDestroy: function beforeDestroy() {
+    if (this.swiper) {
+      this.swiper.destroy();
+      this.swiper = null;
+    }
+  },
+  methods: {
+    initSwiper: function initSwiper() {
+      var swiperContainer = this.$el.querySelector('.news-swiper');
+      if (swiperContainer && !this.swiper && this.news.length > 0) {
+        this.swiper = new swiper_bundle__WEBPACK_IMPORTED_MODULE_0__["default"](swiperContainer, {
+          slidesPerView: 1,
+          spaceBetween: 30,
+          loop: false,
+          autoplay: {
+            delay: 5000,
+            disableOnInteraction: false
+          },
+          pagination: {
+            el: swiperContainer.querySelector('.swiper-pagination'),
+            clickable: true
+          },
+          navigation: {
+            nextEl: swiperContainer.querySelector('.swiper-button-next'),
+            prevEl: swiperContainer.querySelector('.swiper-button-prev')
+          },
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 20
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 30
+            },
+            1440: {
+              slidesPerView: 4,
+              spaceBetween: 30
+            }
+          }
+        });
+      }
+    },
+    formatDate: function formatDate(dateString) {
+      if (!dateString) return '';
+      var date = new Date(dateString);
+      var day = String(date.getDate()).padStart(2, '0');
+      var month = String(date.getMonth() + 1).padStart(2, '0');
+      return "".concat(day, ".").concat(month, ".").concat(date.getFullYear());
+    },
+    handleImageError: function handleImageError(event, item) {
+      // Если изображение не загрузилось, показываем заглушку
+      var cardImage = event.target.closest('.card-image');
+      if (cardImage) {
+        event.target.style.display = 'none';
+        var placeholder = cardImage.querySelector('.banner-placeholder');
+        if (placeholder) {
+          placeholder.style.display = 'flex';
+        }
+      }
+    },
+    handleImageLoad: function handleImageLoad(event) {
+      // Изображение успешно загружено
+      event.target.style.opacity = '1';
+    }
   }
 });
 
@@ -6255,81 +7165,77 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'Organizers',
+  data: function data() {
+    return {
+      organizers: [],
+      swiper: null
+    };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.organizers = window.__APP_DATA__ && window.__APP_DATA__.Organizers ? window.__APP_DATA__.Organizers : [];
+  },
   mounted: function mounted() {
-    this.initSwiper();
+    var _this = this;
+    if (this.organizers.length > 0) {
+      this.$nextTick(function () {
+        _this.initSwiper();
+      });
+    }
+  },
+  watch: {
+    organizers: function organizers() {
+      var _this2 = this;
+      if (this.organizers.length > 0) {
+        this.$nextTick(function () {
+          _this2.initSwiper();
+        });
+      }
+    }
+  },
+  beforeDestroy: function beforeDestroy() {
+    if (this.swiper) {
+      this.swiper.destroy();
+    }
   },
   methods: {
     initSwiper: function initSwiper() {
-      new swiper_bundle__WEBPACK_IMPORTED_MODULE_0__["default"]('.swiper-container', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true
-        }
+      var swiperContainer = this.$el.querySelector('.swiper-container');
+      if (swiperContainer && !this.swiper) {
+        this.swiper = new swiper_bundle__WEBPACK_IMPORTED_MODULE_0__["default"](swiperContainer, {
+          slidesPerView: 1,
+          spaceBetween: 20,
+          pagination: {
+            el: swiperContainer.querySelector('.swiper-pagination'),
+            clickable: true
+          }
+        });
+      }
+    },
+    getSocialLink: function getSocialLink(item, platform) {
+      if (!item) return null;
+      return item[platform] || item["social_".concat(platform)] || item["".concat(platform, "_link")] || null;
+    },
+    hasSocialLinks: function hasSocialLinks(item) {
+      var _this3 = this;
+      if (!item) return false;
+      var platforms = ['instagram', 'facebook', 'pinterest', 'twitter', 'linkedin', 'tiktok', 'youtube'];
+      return platforms.some(function (platform) {
+        return _this3.getSocialLink(item, platform);
       });
+    },
+    handleImageError: function handleImageError(event) {
+      // Обработка ошибок загрузки изображений
+      event.target.style.display = 'none';
+    },
+    handleImageLoad: function handleImageLoad(event) {
+      // Изображение успешно загружено
+      event.target.style.opacity = '1';
     }
   }
 });
@@ -6386,21 +7292,28 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: 'Partners'
+  name: 'Partners',
+  data: function data() {
+    return {
+      partners: []
+    };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.partners = window.__APP_DATA__ && window.__APP_DATA__.Partners ? window.__APP_DATA__.Partners : [];
+  },
+  methods: {
+    handleImageError: function handleImageError(event) {
+      // Обработка ошибок загрузки изображений
+      event.target.style.display = 'none';
+    },
+    handleImageLoad: function handleImageLoad(event) {
+      // Изображение успешно загружено
+      event.target.style.opacity = '1';
+    }
+  }
 });
 
 /***/ }),
@@ -6452,7 +7365,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
@@ -6505,17 +7417,21 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 //
 //
 
-
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'Schedules',
-  setup: function setup() {
-    var schedules = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-      var _window$__APP_DATA__;
-      return ((_window$__APP_DATA__ = window.__APP_DATA__) === null || _window$__APP_DATA__ === void 0 ? void 0 : _window$__APP_DATA__.Schedule) || [];
-    });
-    var groupedByDay = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+  data: function data() {
+    return {
+      schedules: []
+    };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.schedules = window.__APP_DATA__ && window.__APP_DATA__.Schedule ? window.__APP_DATA__.Schedule : [];
+  },
+  computed: {
+    groupedByDay: function groupedByDay() {
       var map = {};
-      var _iterator = _createForOfIteratorHelper(schedules.value),
+      var _iterator = _createForOfIteratorHelper(this.schedules),
         _step;
       try {
         for (_iterator.s(); !(_step = _iterator.n()).done;) {
@@ -6531,11 +7447,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         _iterator.f();
       }
       return map;
-    });
-    return {
-      groupedByDay: groupedByDay,
-      schedules: schedules
-    };
+    }
   }
 });
 
@@ -6598,14 +7510,28 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: 'Partners'
+  name: 'Shops',
+  data: function data() {
+    return {
+      shops: []
+    };
+  },
+  created: function created() {
+    // Делаем данные реактивными
+    this.shops = window.__APP_DATA__ && window.__APP_DATA__.Shops ? window.__APP_DATA__.Shops : [];
+  },
+  methods: {
+    handleImageError: function handleImageError(event) {
+      // Обработка ошибок загрузки изображений
+      event.target.style.display = 'none';
+    },
+    handleImageLoad: function handleImageLoad(event) {
+      // Изображение успешно загружено
+      event.target.style.opacity = '1';
+    }
+  }
 });
 
 /***/ }),
@@ -11136,6 +12062,30 @@ ___CSS_LOADER_EXPORT___.push([module.id, "\n.header[data-v-07793b3d] {\r\n    pa
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.home-page[data-v-f2b6376c] {\r\n    position: relative;\r\n    overflow-x: hidden;\n}\r\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Navigator.vue?vue&type=style&index=0&id=27e6d0fc&scoped=true&lang=css&":
 /*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Navigator.vue?vue&type=style&index=0&id=27e6d0fc&scoped=true&lang=css& ***!
@@ -11153,7 +12103,103 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.header[data-v-27e6d0fc] {\r\n    background: black;\r\n    color: white;\r\n    padding: 0.5rem 2rem;\r\n    position: relative;\n}\n.navigator[data-v-27e6d0fc] {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    position: relative;\n}\n.navigator ul[data-v-27e6d0fc] {\r\n    display: flex;\r\n    gap: 20px;\r\n    list-style: none;\r\n    padding-left: 0;\r\n    margin: 0;\n}\n.navigator .buttons[data-v-27e6d0fc] {\r\n    display: flex;\r\n    gap: 10px;\n}\r\n\r\n/* Burger button */\n.burger[data-v-27e6d0fc] {\r\n    display: none;\r\n    flex-direction: column;\r\n    justify-content: center;\r\n    align-items: center;\r\n    gap: 5px;\r\n    cursor: pointer;\r\n    position: absolute;\r\n    right: 0;\r\n    top: 50%;\r\n    transform: translateY(-50%);\r\n    width: 30px;\r\n    height: 30px;\r\n    z-index: 2001;\n}\n.burger div[data-v-27e6d0fc] {\r\n    width: 25px;\r\n    height: 3px;\r\n    background: white;\r\n    transform-origin: center;\n}\n.navigator.open .burger div[data-v-27e6d0fc]:nth-child(1) {\r\n    transform: rotate(45deg) translate(5px, 5px);\n}\n.navigator.open .burger div[data-v-27e6d0fc]:nth-child(2) {\r\n    opacity: 0;\n}\n.navigator.open .burger div[data-v-27e6d0fc]:nth-child(3) {\r\n    transform: rotate(-45deg) translate(5px, -5px);\n}\r\n\r\n/* Responsive */\n@media (max-width: 980px) {\n.burger[data-v-27e6d0fc] {\r\n        display: flex;\n}\n.navigator ul[data-v-27e6d0fc],\r\n    .navigator .buttons[data-v-27e6d0fc] {\r\n        display: none;\r\n        flex-direction: column;\r\n        background: #111;\r\n        position: absolute;\r\n        top: 100%;\r\n        left: 0;\r\n        width: 100%;\r\n        z-index: 2000;\r\n        padding: 1rem;\r\n        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);\n}\n.navigator.open ul[data-v-27e6d0fc],\r\n    .navigator.open .buttons[data-v-27e6d0fc] {\r\n        display: flex;\n}\n.navigator[data-v-27e6d0fc] {\r\n        flex-direction: column;\r\n        align-items: flex-start;\n}\n.navigator .buttons[data-v-27e6d0fc] {\r\n        padding-top: 0;\n}\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.header[data-v-27e6d0fc] {\r\n    background: rgba(0, 0, 0, 0.95);\r\n    color: white;\r\n    padding: 0.5rem 2rem;\r\n    position: sticky;\r\n    top: 0;\r\n    z-index: 1000;\r\n    -webkit-backdrop-filter: blur(10px);\r\n            backdrop-filter: blur(10px);\r\n    transition: all 0.3s ease;\r\n    border-bottom: 1px solid transparent;\n}\n.header-top-line[data-v-27e6d0fc] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    height: 2px;\r\n    background: linear-gradient(90deg, \r\n        transparent, \r\n        var(--var-color-1, #00ffff), \r\n        var(--var-color-3, #ff006e),\r\n        var(--var-color-1, #00ffff),\r\n        transparent);\r\n    animation: header-line-scan-data-v-27e6d0fc 3s linear infinite;\n}\n@keyframes header-line-scan-data-v-27e6d0fc {\n0% { transform: translateX(-100%);\n}\n100% { transform: translateX(100%);\n}\n}\n.header.scrolled[data-v-27e6d0fc] {\r\n    background: rgba(0, 0, 0, 0.98);\r\n    border-bottom-color: var(--var-color-1, #00ffff);\r\n    box-shadow: 0 2px 20px rgba(0, 255, 255, 0.2);\n}\n.navigator[data-v-27e6d0fc] {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: space-between;\r\n    position: relative;\r\n    padding: 0.5rem 0;\n}\n.logo-wrapper[data-v-27e6d0fc] {\r\n    z-index: 10;\n}\n.logo-link[data-v-27e6d0fc] {\r\n    text-decoration: none;\r\n    color: inherit;\r\n    display: inline-block;\r\n    position: relative;\n}\n.logo-title[data-v-27e6d0fc] {\r\n    font-size: 24px;\r\n    color: var(--var-color-1, #00ffff);\r\n    margin: 0;\r\n    text-transform: uppercase;\r\n    letter-spacing: 3px;\r\n    transition: all 0.3s ease;\r\n    position: relative;\n}\n.logo-link:hover .logo-title[data-v-27e6d0fc] {\r\n    text-shadow: 0 0 10px var(--var-color-1, #00ffff);\r\n    transform: scale(1.05);\n}\n.logo-subtitle[data-v-27e6d0fc] {\r\n    display: block;\r\n    font-size: 12px;\r\n    color: var(--var-color-3, #ff006e);\r\n    margin-top: -5px;\n}\n.logo-underline[data-v-27e6d0fc] {\r\n    position: absolute;\r\n    bottom: -5px;\r\n    left: 0;\r\n    width: 0;\r\n    height: 2px;\r\n    background: var(--var-color-3, #ff006e);\r\n    transition: width 0.3s ease;\n}\n.logo-link:hover .logo-underline[data-v-27e6d0fc] {\r\n    width: 100%;\n}\n.nav-links[data-v-27e6d0fc] {\r\n    display: flex;\r\n    gap: 30px;\r\n    list-style: none;\r\n    padding-left: 0;\r\n    margin: 0;\r\n    align-items: center;\n}\n.nav-link[data-v-27e6d0fc] {\r\n    color: rgba(255, 255, 255, 0.8);\r\n    text-decoration: none;\r\n    text-transform: uppercase;\r\n    font-size: 14px;\r\n    font-weight: 600;\r\n    letter-spacing: 1px;\r\n    position: relative;\r\n    padding: 5px 0;\r\n    transition: all 0.3s ease;\r\n    display: block;\n}\n.nav-link[data-v-27e6d0fc]::before {\r\n    content: '';\r\n    position: absolute;\r\n    bottom: 0;\r\n    left: 0;\r\n    width: 0;\r\n    height: 2px;\r\n    background: var(--var-color-1, #00ffff);\r\n    transition: width 0.3s ease;\r\n    box-shadow: 0 0 10px var(--var-color-1, #00ffff);\n}\n.nav-link[data-v-27e6d0fc]:hover {\r\n    color: var(--var-color-1, #00ffff);\n}\n.nav-link[data-v-27e6d0fc]:hover::before {\r\n    width: 100%;\n}\n.nav-link.router-link-active[data-v-27e6d0fc] {\r\n    color: var(--var-color-1, #00ffff);\n}\n.nav-link.router-link-active[data-v-27e6d0fc]::before {\r\n    width: 100%;\n}\n.link-indicator[data-v-27e6d0fc] {\r\n    position: absolute;\r\n    right: -15px;\r\n    top: 50%;\r\n    transform: translateY(-50%);\r\n    width: 4px;\r\n    height: 4px;\r\n    background: var(--var-color-3, #ff006e);\r\n    border-radius: 50%;\r\n    opacity: 0;\r\n    transition: opacity 0.3s ease;\r\n    box-shadow: 0 0 5px var(--var-color-3, #ff006e);\n}\n.nav-link.router-link-active .link-indicator[data-v-27e6d0fc] {\r\n    opacity: 1;\n}\n.nav-buttons[data-v-27e6d0fc] {\r\n    margin-left: auto;\n}\n.navigator .buttons[data-v-27e6d0fc] {\r\n    display: flex;\r\n    gap: 10px;\n}\n.nav-button[data-v-27e6d0fc] {\r\n    transition: all 0.3s ease;\n}\n.nav-button[data-v-27e6d0fc]:hover {\r\n    transform: translateY(-2px);\r\n    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.4);\n}\r\n\r\n/* Burger button */\n.burger[data-v-27e6d0fc] {\r\n    display: none;\r\n    flex-direction: column;\r\n    justify-content: center;\r\n    align-items: center;\r\n    gap: 5px;\r\n    cursor: pointer;\r\n    position: absolute;\r\n    right: 0;\r\n    top: 50%;\r\n    transform: translateY(-50%);\r\n    width: 30px;\r\n    height: 30px;\r\n    z-index: 2001;\r\n    padding: 0 2rem;\n}\n.burger-line[data-v-27e6d0fc] {\r\n    width: 25px;\r\n    height: 3px;\r\n    background: var(--var-color-1, #00ffff);\r\n    transform-origin: center;\r\n    transition: all 0.3s ease;\r\n    box-shadow: 0 0 5px var(--var-color-1, #00ffff);\n}\n.navigator.open .burger-line[data-v-27e6d0fc]:nth-child(1) {\r\n    transform: rotate(45deg) translate(5px, 5px);\r\n    background: var(--var-color-3, #ff006e);\n}\n.navigator.open .burger-line[data-v-27e6d0fc]:nth-child(2) {\r\n    opacity: 0;\n}\n.navigator.open .burger-line[data-v-27e6d0fc]:nth-child(3) {\r\n    transform: rotate(-45deg) translate(5px, -5px);\r\n    background: var(--var-color-3, #ff006e);\n}\r\n\r\n/* Responsive */\n@media (max-width: 980px) {\n.header[data-v-27e6d0fc] {\r\n        padding: 0.5rem 1rem;\n}\n.burger[data-v-27e6d0fc] {\r\n        display: flex;\n}\n.nav-links[data-v-27e6d0fc] {\r\n        display: none;\r\n        flex-direction: column;\r\n        background: rgba(0, 0, 0, 0.98);\r\n        position: absolute;\r\n        top: 100%;\r\n        left: 0;\r\n        width: 100%;\r\n        z-index: 2000;\r\n        padding: 2rem 1rem;\r\n        box-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);\r\n        border-top: 1px solid var(--var-color-1, #00ffff);\r\n        gap: 20px;\n}\n.navigator.open .nav-links[data-v-27e6d0fc] {\r\n        display: flex;\r\n        animation: slideDown-data-v-27e6d0fc 0.3s ease;\n}\n@keyframes slideDown-data-v-27e6d0fc {\nfrom {\r\n            opacity: 0;\r\n            transform: translateY(-20px);\n}\nto {\r\n            opacity: 1;\r\n            transform: translateY(0);\n}\n}\n.nav-link[data-v-27e6d0fc] {\r\n        width: 100%;\r\n        text-align: center;\r\n        padding: 10px;\r\n        border-bottom: 1px solid rgba(0, 255, 255, 0.1);\n}\n.nav-buttons[data-v-27e6d0fc] {\r\n        margin-left: 0;\r\n        width: 100%;\n}\n.navigator .buttons[data-v-27e6d0fc] {\r\n        flex-direction: column;\r\n        width: 100%;\n}\n.nav-button[data-v-27e6d0fc] {\r\n        width: 100%;\n}\n.logo-title[data-v-27e6d0fc] {\r\n        font-size: 20px;\n}\n}\r\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.preloader[data-v-77d6c8ca] {\r\n    position: fixed;\r\n    top: 0;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 100vh;\r\n    background: #000;\r\n    z-index: 10000;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    overflow: hidden;\r\n    font-family: mon, 'Montserrat Alternates', sans-serif;\n}\n.preloader.hiding[data-v-77d6c8ca] {\r\n    animation: preloader-hide-data-v-77d6c8ca 0.8s ease-out forwards;\n}\n@keyframes preloader-hide-data-v-77d6c8ca {\nto {\r\n        opacity: 0;\r\n        transform: scale(0.95);\n}\n}\r\n\r\n/* Кибер-сетка */\n.cyber-grid[data-v-77d6c8ca] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 100%;\r\n    background-image: \r\n        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),\r\n        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);\r\n    background-size: 50px 50px;\r\n    animation: grid-move-data-v-77d6c8ca 20s linear infinite;\r\n    opacity: 0.3;\n}\n@keyframes grid-move-data-v-77d6c8ca {\n0% {\r\n        transform: translate(0, 0);\n}\n100% {\r\n        transform: translate(50px, 50px);\n}\n}\r\n\r\n/* Сканирующие линии */\n.scan-lines[data-v-77d6c8ca] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 100%;\r\n    background: repeating-linear-gradient(\r\n        0deg,\r\n        transparent,\r\n        transparent 2px,\r\n        rgba(255, 255, 255, 0.03) 2px,\r\n        rgba(255, 255, 255, 0.03) 4px\r\n    );\r\n    pointer-events: none;\r\n    animation: scan-lines-move-data-v-77d6c8ca 8s linear infinite;\n}\n@keyframes scan-lines-move-data-v-77d6c8ca {\n0% {\r\n        transform: translateY(0);\n}\n100% {\r\n        transform: translateY(10px);\n}\n}\r\n\r\n/* Бесконечная лента текста */\n.text-ticker[data-v-77d6c8ca] {\r\n    position: absolute;\r\n    top: 10%;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 60px;\r\n    overflow: hidden;\r\n    white-space: nowrap;\r\n    display: flex;\r\n    border-top: 1px solid rgba(255, 255, 255, 0.2);\r\n    border-bottom: 1px solid rgba(255, 255, 255, 0.2);\n}\n.ticker-content[data-v-77d6c8ca] {\r\n    display: inline-flex;\r\n    animation: ticker-scroll-data-v-77d6c8ca 30s linear infinite;\r\n    white-space: nowrap;\n}\n.ticker-content[data-v-77d6c8ca]:nth-child(2) {\r\n    animation-delay: -15s;\n}\n.ticker-text[data-v-77d6c8ca] {\r\n    font-size: 48px;\r\n    font-weight: 900;\r\n    text-transform: uppercase;\r\n    letter-spacing: 8px;\r\n    color: rgba(255, 255, 255, 0.15);\r\n    margin-right: 40px;\r\n    font-family: mon, 'Montserrat Alternates', sans-serif;\n}\n@keyframes ticker-scroll-data-v-77d6c8ca {\n0% {\r\n        transform: translateX(0);\n}\n100% {\r\n        transform: translateX(-50%);\n}\n}\r\n\r\n/* Заголовок */\n.preloader-content[data-v-77d6c8ca] {\r\n    position: relative;\r\n    z-index: 100;\r\n    text-align: center;\r\n    width: 100%;\r\n    max-width: 900px;\r\n    padding: 0 20px;\n}\n.preloader-title[data-v-77d6c8ca] {\r\n    font-size: clamp(60px, 15vw, 180px);\r\n    font-weight: 900;\r\n    text-transform: uppercase;\r\n    letter-spacing: 20px;\r\n    line-height: 1.1;\r\n    margin-bottom: 80px;\r\n    font-family: mon, 'Montserrat Alternates', sans-serif;\r\n    color: #fff;\n}\n.title-line[data-v-77d6c8ca] {\r\n    display: block;\r\n    opacity: 0;\r\n    transform: translateY(50px);\r\n    transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);\n}\n.title-active .line-1[data-v-77d6c8ca] {\r\n    opacity: 1;\r\n    transform: translateY(0);\r\n    transition-delay: 0.2s;\n}\n.title-active .line-2[data-v-77d6c8ca] {\r\n    opacity: 1;\r\n    transform: translateY(0);\r\n    transition-delay: 0.4s;\n}\r\n\r\n/* Терминальные сообщения */\n.terminal-output[data-v-77d6c8ca] {\r\n    margin-bottom: 50px;\r\n    min-height: 200px;\r\n    text-align: left;\r\n    font-family: 'Courier New', monospace;\r\n    font-size: 16px;\r\n    opacity: 0;\r\n    transform: translateY(20px);\r\n    transition: all 0.6s ease;\n}\n.terminal-output.terminal-active[data-v-77d6c8ca] {\r\n    opacity: 1;\r\n    transform: translateY(0);\n}\n.terminal-line[data-v-77d6c8ca] {\r\n    margin-bottom: 12px;\r\n    opacity: 0;\r\n    animation: terminal-appear-data-v-77d6c8ca 0.5s ease forwards;\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 10px;\n}\n@keyframes terminal-appear-data-v-77d6c8ca {\nfrom {\r\n        opacity: 0;\r\n        transform: translateX(-20px);\n}\nto {\r\n        opacity: 1;\r\n        transform: translateX(0);\n}\n}\n.terminal-prompt[data-v-77d6c8ca] {\r\n    color: var(--var-color-1, #00ffff);\r\n    font-weight: bold;\n}\n.terminal-text[data-v-77d6c8ca] {\r\n    color: rgba(255, 255, 255, 0.9);\r\n    letter-spacing: 1px;\n}\n.terminal-cursor[data-v-77d6c8ca] {\r\n    display: inline-block;\r\n    width: 2px;\r\n    height: 20px;\r\n    background: var(--var-color-1, #00ffff);\r\n    animation: cursor-blink-data-v-77d6c8ca 1s infinite;\r\n    margin-left: 5px;\n}\n@keyframes cursor-blink-data-v-77d6c8ca {\n0%, 50% {\r\n        opacity: 1;\n}\n51%, 100% {\r\n        opacity: 0;\n}\n}\r\n\r\n/* Прогресс бар */\n.progress-section[data-v-77d6c8ca] {\r\n    width: 100%;\n}\n.progress-bar-wrapper[data-v-77d6c8ca] {\r\n    width: 100%;\r\n    height: 3px;\r\n    background: rgba(255, 255, 255, 0.1);\r\n    border: 1px solid rgba(255, 255, 255, 0.2);\r\n    margin-bottom: 15px;\r\n    position: relative;\r\n    overflow: hidden;\n}\n.progress-bar[data-v-77d6c8ca] {\r\n    height: 100%;\r\n    background: var(--var-color-1, #00ffff);\r\n    transition: width 0.3s ease;\n}\n.progress-text[data-v-77d6c8ca] {\r\n    font-family: 'Courier New', monospace;\r\n    font-size: 14px;\r\n    letter-spacing: 2px;\r\n    color: rgba(255, 255, 255, 0.7);\r\n    text-align: center;\n}\r\n\r\n/* Сканирующий луч */\n.scan-beam[data-v-77d6c8ca] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: -100%;\r\n    width: 100%;\r\n    height: 1px;\r\n    background: linear-gradient(90deg, \r\n        transparent, \r\n        rgba(255, 255, 255, 0.5), \r\n        transparent);\r\n    animation: scan-beam-move-data-v-77d6c8ca 3s linear infinite;\n}\n@keyframes scan-beam-move-data-v-77d6c8ca {\n0% {\r\n        left: -100%;\n}\n100% {\r\n        left: 100%;\n}\n}\r\n\r\n/* Анимация появления/исчезания */\n.preloader-fade-enter-active[data-v-77d6c8ca],\r\n.preloader-fade-leave-active[data-v-77d6c8ca] {\r\n    transition: opacity 0.5s ease;\n}\n.preloader-fade-enter[data-v-77d6c8ca],\r\n.preloader-fade-leave-to[data-v-77d6c8ca] {\r\n    opacity: 0;\n}\n@media (max-width: 768px) {\n.preloader-title[data-v-77d6c8ca] {\r\n        font-size: clamp(40px, 12vw, 120px);\r\n        letter-spacing: 10px;\n}\n.ticker-text[data-v-77d6c8ca] {\r\n        font-size: 32px;\r\n        letter-spacing: 4px;\n}\n.terminal-output[data-v-77d6c8ca] {\r\n        font-size: 14px;\n}\n}\r\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.cta-block[data-v-4607f55a] {\r\n    position: relative;\r\n    padding: 80px 15px;\r\n    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(26, 10, 48, 0.9));\r\n    border-top: 2px solid var(--var-color-1, #00ffff);\r\n    border-bottom: 2px solid var(--var-color-1, #00ffff);\r\n    overflow: hidden;\n}\n.cta-bg-pattern[data-v-4607f55a] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    bottom: 0;\r\n    background-image: \r\n        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 255, 0.03) 2px, rgba(0, 255, 255, 0.03) 4px),\r\n        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 255, 255, 0.03) 2px, rgba(0, 255, 255, 0.03) 4px);\r\n    pointer-events: none;\r\n    z-index: 0;\n}\n.cta-content[data-v-4607f55a] {\r\n    position: relative;\r\n    z-index: 1;\r\n    text-align: center;\r\n    max-width: 800px;\r\n    margin: 0 auto;\n}\n.cta-icon[data-v-4607f55a] {\r\n    font-size: 60px;\r\n    color: var(--var-color-1, #00ffff);\r\n    margin-bottom: 20px;\r\n    animation: icon-pulse-data-v-4607f55a 2s ease-in-out infinite;\n}\n@keyframes icon-pulse-data-v-4607f55a {\n0%, 100% {\r\n        transform: scale(1);\r\n        filter: drop-shadow(0 0 10px var(--var-color-1, #00ffff));\n}\n50% {\r\n        transform: scale(1.1);\r\n        filter: drop-shadow(0 0 20px var(--var-color-1, #00ffff));\n}\n}\n.cta-title[data-v-4607f55a] {\r\n    font-size: clamp(28px, 4vw, 48px);\r\n    color: var(--var-color-1, #00ffff);\r\n    margin-bottom: 20px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 3px;\r\n    position: relative;\r\n    display: inline-block;\n}\n.cta-title[data-v-4607f55a]::before,\r\n.cta-title[data-v-4607f55a]::after {\r\n    content: '<';\r\n    position: absolute;\r\n    color: var(--var-color-3, #ff006e);\r\n    font-size: 0.6em;\r\n    animation: bracket-blink-data-v-4607f55a 1.5s infinite;\n}\n.cta-title[data-v-4607f55a]::before {\r\n    left: -30px;\n}\n.cta-title[data-v-4607f55a]::after {\r\n    right: -30px;\r\n    content: '>';\n}\n@keyframes bracket-blink-data-v-4607f55a {\n0%, 100% { opacity: 1;\n}\n50% { opacity: 0.3;\n}\n}\n.cta-description[data-v-4607f55a] {\r\n    font-size: 18px;\r\n    color: rgba(255, 255, 255, 0.8);\r\n    line-height: 1.6;\r\n    margin-bottom: 30px;\n}\n.cta-buttons[data-v-4607f55a] {\r\n    display: flex;\r\n    justify-content: center;\r\n    gap: 20px;\r\n    flex-wrap: wrap;\n}\n.cta-decoration[data-v-4607f55a] {\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    gap: 10px;\r\n    margin-top: 40px;\n}\n.decoration-line[data-v-4607f55a] {\r\n    width: 40px;\r\n    height: 2px;\r\n    background: var(--var-color-1, #00ffff);\r\n    position: relative;\n}\n.decoration-line[data-v-4607f55a]::before {\r\n    content: '';\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 100%;\r\n    background: var(--var-color-3, #ff006e);\r\n    animation: line-scan-data-v-4607f55a 2s linear infinite;\n}\n@keyframes line-scan-data-v-4607f55a {\n0% { transform: translateX(-100%);\n}\n100% { transform: translateX(100%);\n}\n}\n.decoration-dot[data-v-4607f55a] {\r\n    width: 8px;\r\n    height: 8px;\r\n    background: var(--var-color-3, #ff006e);\r\n    border-radius: 50%;\r\n    animation: dot-pulse-data-v-4607f55a 1.5s ease-in-out infinite;\r\n    box-shadow: 0 0 10px var(--var-color-3, #ff006e);\n}\n@keyframes dot-pulse-data-v-4607f55a {\n0%, 100% {\r\n        transform: scale(1);\r\n        opacity: 1;\n}\n50% {\r\n        transform: scale(1.5);\r\n        opacity: 0.7;\n}\n}\n.cta-block.variant-alt[data-v-4607f55a] {\r\n    background: linear-gradient(135deg, rgba(26, 10, 48, 0.9), rgba(0, 0, 0, 0.9));\r\n    border-color: var(--var-color-3, #ff006e);\n}\n.cta-block.variant-alt .cta-title[data-v-4607f55a] {\r\n    color: var(--var-color-3, #ff006e);\n}\n@media (max-width: 768px) {\n.cta-block[data-v-4607f55a] {\r\n        padding: 60px 15px;\n}\n.cta-title[data-v-4607f55a]::before,\r\n    .cta-title[data-v-4607f55a]::after {\r\n        display: none;\n}\n}\r\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.cyber-footer[data-v-7f2930d8] {\r\n    background: #000;\r\n    border-top: 2px solid var(--var-color-1, #00ffff);\r\n    position: relative;\r\n    padding: 60px 0 30px;\r\n    overflow: hidden;\n}\n.cyber-footer[data-v-7f2930d8]::before {\r\n    content: '';\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    height: 2px;\r\n    background: linear-gradient(90deg, transparent, var(--var-color-1, #00ffff), transparent);\r\n    animation: scan-line-data-v-7f2930d8 3s linear infinite;\n}\n@keyframes scan-line-data-v-7f2930d8 {\n0% { transform: translateX(-100%);\n}\n100% { transform: translateX(100%);\n}\n}\n.footer-content[data-v-7f2930d8] {\r\n    display: grid;\r\n    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\r\n    gap: 40px;\r\n    margin-bottom: 40px;\n}\n.footer-section h3[data-v-7f2930d8] {\r\n    color: var(--var-color-1, #00ffff);\r\n    font-size: 18px;\r\n    margin-bottom: 20px;\r\n    text-transform: uppercase;\r\n    letter-spacing: 2px;\r\n    position: relative;\r\n    padding-bottom: 10px;\n}\n.footer-section h3[data-v-7f2930d8]::after {\r\n    content: '';\r\n    position: absolute;\r\n    bottom: 0;\r\n    left: 0;\r\n    width: 50px;\r\n    height: 2px;\r\n    background: var(--var-color-3, #ff006e);\n}\n.footer-logo h1[data-v-7f2930d8] {\r\n    font-size: 32px;\r\n    color: var(--var-color-1, #00ffff);\r\n    margin-bottom: 10px;\n}\n.footer-logo p[data-v-7f2930d8] {\r\n    color: var(--var-color-3, #ff006e);\r\n    font-size: 14px;\n}\n.footer-description p[data-v-7f2930d8] {\r\n    color: rgba(255, 255, 255, 0.7);\r\n    line-height: 1.6;\r\n    margin-top: 15px;\n}\n.footer-links[data-v-7f2930d8] {\r\n    list-style: none;\r\n    padding: 0;\r\n    margin: 0;\n}\n.footer-links li[data-v-7f2930d8] {\r\n    margin-bottom: 12px;\n}\n.footer-links a[data-v-7f2930d8] {\r\n    color: rgba(255, 255, 255, 0.8);\r\n    text-decoration: none;\r\n    transition: all 0.3s ease;\r\n    display: inline-block;\r\n    position: relative;\n}\n.footer-links a[data-v-7f2930d8]::before {\r\n    content: '> ';\r\n    color: var(--var-color-1, #00ffff);\r\n    opacity: 0;\r\n    transition: opacity 0.3s ease;\n}\n.footer-links a[data-v-7f2930d8]:hover {\r\n    color: var(--var-color-1, #00ffff);\r\n    transform: translateX(5px);\n}\n.footer-links a[data-v-7f2930d8]:hover::before {\r\n    opacity: 1;\n}\n.social-links[data-v-7f2930d8] {\r\n    display: flex;\r\n    gap: 15px;\r\n    margin-bottom: 20px;\n}\n.social-link[data-v-7f2930d8] {\r\n    width: 40px;\r\n    height: 40px;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n    border: 2px solid var(--var-color-1, #00ffff);\r\n    color: var(--var-color-1, #00ffff);\r\n    text-decoration: none;\r\n    transition: all 0.3s ease;\r\n    position: relative;\r\n    overflow: hidden;\n}\n.social-link[data-v-7f2930d8]::before {\r\n    content: '';\r\n    position: absolute;\r\n    top: 50%;\r\n    left: 50%;\r\n    width: 0;\r\n    height: 0;\r\n    background: var(--var-color-1, #00ffff);\r\n    transform: translate(-50%, -50%);\r\n    transition: all 0.3s ease;\r\n    border-radius: 50%;\n}\n.social-link[data-v-7f2930d8]:hover::before {\r\n    width: 100%;\r\n    height: 100%;\n}\n.social-link[data-v-7f2930d8]:hover {\r\n    color: #000;\r\n    box-shadow: 0 0 20px var(--var-color-1, #00ffff);\n}\n.social-link i[data-v-7f2930d8] {\r\n    position: relative;\r\n    z-index: 1;\n}\n.footer-contact p[data-v-7f2930d8] {\r\n    color: rgba(255, 255, 255, 0.7);\r\n    margin: 8px 0;\r\n    font-size: 14px;\n}\n.footer-contact i[data-v-7f2930d8] {\r\n    color: var(--var-color-1, #00ffff);\r\n    margin-right: 8px;\n}\n.footer-bottom[data-v-7f2930d8] {\r\n    border-top: 1px solid rgba(0, 255, 255, 0.2);\r\n    padding-top: 20px;\r\n    text-align: center;\r\n    position: relative;\n}\n.footer-scanner[data-v-7f2930d8] {\r\n    position: absolute;\r\n    top: -1px;\r\n    left: 0;\r\n    right: 0;\r\n    height: 2px;\r\n    background: var(--var-color-1, #00ffff);\r\n    box-shadow: 0 0 10px var(--var-color-1, #00ffff);\n}\n.footer-bottom p[data-v-7f2930d8] {\r\n    color: rgba(255, 255, 255, 0.6);\r\n    margin: 5px 0;\r\n    font-size: 14px;\n}\n.footer-tech[data-v-7f2930d8] {\r\n    color: var(--var-color-1, #00ffff) !important;\r\n    font-family: monospace;\r\n    letter-spacing: 2px;\n}\n@media (max-width: 768px) {\n.footer-content[data-v-7f2930d8] {\r\n        grid-template-columns: 1fr;\r\n        gap: 30px;\n}\n}\r\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.Header[data-v-bf48d66c] {\r\n    position: relative;\r\n    overflow: hidden;\n}\n.header-bg-overlay[data-v-bf48d66c] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    bottom: 0;\r\n    background: \r\n        radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),\r\n        radial-gradient(circle at 80% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);\r\n    pointer-events: none;\r\n    z-index: 1;\n}\n.header-scan-line[data-v-bf48d66c] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: -100%;\r\n    width: 100%;\r\n    height: 2px;\r\n    background: linear-gradient(90deg, transparent, var(--var-color-1, #00ffff), transparent);\r\n    box-shadow: 0 0 20px var(--var-color-1, #00ffff);\r\n    animation: header-scan-data-v-bf48d66c 4s linear infinite;\r\n    z-index: 5;\n}\n@keyframes header-scan-data-v-bf48d66c {\n0% { left: -100%;\n}\n100% { left: 100%;\n}\n}\n.header-typing[data-v-bf48d66c] {\r\n    position: relative;\n}\n.cursor-blink[data-v-bf48d66c]::after {\r\n    content: '_';\r\n    animation: blink-cursor-data-v-bf48d66c 1s infinite;\r\n    color: var(--var-color-1, #00ffff);\n}\n@keyframes blink-cursor-data-v-bf48d66c {\n0%, 50% { opacity: 1;\n}\n51%, 100% { opacity: 0;\n}\n}\n.tag-list-animated li[data-v-bf48d66c] {\r\n    opacity: 0;\r\n    transform: translateY(10px);\r\n    animation: fadeInUp-data-v-bf48d66c 0.5s ease forwards;\n}\n@keyframes fadeInUp-data-v-bf48d66c {\nto {\r\n        opacity: 1;\r\n        transform: translateY(0);\n}\n}\n.header-title[data-v-bf48d66c] {\r\n    position: relative;\r\n    display: inline-block;\n}\n.title-underline[data-v-bf48d66c] {\r\n    position: absolute;\r\n    bottom: -10px;\r\n    left: 0;\r\n    width: 0;\r\n    height: 3px;\r\n    background: linear-gradient(90deg, var(--var-color-3, #ff006e), var(--var-color-1, #00ffff));\r\n    animation: underline-expand-data-v-bf48d66c 1.5s ease forwards;\r\n    box-shadow: 0 0 10px var(--var-color-3, #ff006e);\n}\n@keyframes underline-expand-data-v-bf48d66c {\nto { width: 100%;\n}\n}\n.command-lines[data-v-bf48d66c] {\r\n    font-family: 'Courier New', monospace;\n}\n.command-line[data-v-bf48d66c] {\r\n    opacity: 0;\r\n    transform: translateX(-20px);\r\n    transition: all 0.5s ease;\r\n    margin: 8px 0;\r\n    position: relative;\n}\n.prompt[data-v-bf48d66c] {\r\n    color: var(--var-color-1, #00ffff);\r\n    margin-right: 8px;\r\n    font-weight: bold;\n}\n.code-status[data-v-bf48d66c] {\r\n    color: var(--var-color-3, #ff006e);\r\n    animation: pulse-code-data-v-bf48d66c 2s infinite;\n}\n@keyframes pulse-code-data-v-bf48d66c {\n0%, 100% { opacity: 1;\n}\n50% { opacity: 0.6;\n}\n}\n.success-line[data-v-bf48d66c] {\r\n    color: #00ff00;\n}\n.info-line[data-v-bf48d66c] {\r\n    color: rgba(255, 255, 255, 0.7);\n}\n.header-image-wrapper[data-v-bf48d66c] {\r\n    position: absolute;\r\n    top: 0;\r\n    right: 0;\r\n    width: auto;\r\n    height: 100%;\r\n    z-index: 1;\r\n    pointer-events: none;\n}\n.character-container[data-v-bf48d66c] {\r\n    position: relative;\r\n    right: -100px;\r\n    transform: translateY(-50%);\r\n    width: auto;\r\n    max-width: 800px;\r\n    height: 150%;\r\n    z-index: 1;\r\n    overflow: visible;\n}\n.header-image[data-v-bf48d66c] {\r\n    position: relative;\r\n    display: block;\r\n    width: auto;\r\n    max-width: 800px;\r\n    height: 150%;\r\n    -o-object-fit: contain;\r\n       object-fit: contain;\r\n    -o-object-position: right center;\r\n       object-position: right center;\r\n    z-index: 2;\r\n    filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5));\n}\n.character-glitch[data-v-bf48d66c] {\r\n    animation: character-glitch-main-data-v-bf48d66c 8s ease-in-out infinite;\n}\r\n\r\n/* Основной глюч эффект - инверсия цветов */\n@keyframes character-glitch-main-data-v-bf48d66c {\n0%, 90%, 100% {\r\n        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)) hue-rotate(0deg) invert(0);\r\n        transform: translate(0, 0) scale(1);\n}\n5% {\r\n        filter: drop-shadow(0 0 30px rgba(255, 0, 110, 0.8)) hue-rotate(90deg) invert(1);\r\n        transform: translate(2px, -2px) scale(1.01);\n}\n6% {\r\n        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)) hue-rotate(0deg) invert(0);\r\n        transform: translate(0, 0) scale(1);\n}\n15% {\r\n        filter: drop-shadow(0 0 25px rgba(255, 255, 0, 0.7)) hue-rotate(180deg) invert(0.5);\r\n        transform: translate(-1px, 1px) scale(0.99);\n}\n16% {\r\n        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)) hue-rotate(0deg) invert(0);\r\n        transform: translate(0, 0) scale(1);\n}\n45% {\r\n        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)) hue-rotate(0deg) invert(0);\r\n        transform: translate(0, 0) scale(1);\n}\n46% {\r\n        filter: drop-shadow(0 0 35px rgba(255, 0, 110, 1)) hue-rotate(270deg) invert(1);\r\n        transform: translate(3px, -3px) scale(1.02);\n}\n47% {\r\n        filter: drop-shadow(0 0 25px rgba(0, 255, 255, 0.6)) hue-rotate(180deg) invert(0.3);\r\n        transform: translate(-2px, 2px) scale(0.98);\n}\n48% {\r\n        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)) hue-rotate(0deg) invert(0);\r\n        transform: translate(0, 0) scale(1);\n}\n75% {\r\n        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)) hue-rotate(0deg) invert(0);\r\n        transform: translate(0, 0) scale(1);\n}\n76% {\r\n        filter: drop-shadow(0 0 30px rgba(255, 255, 0, 0.8)) hue-rotate(90deg) invert(0.7);\r\n        transform: translate(-1px, -1px) scale(1.01);\n}\n77% {\r\n        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)) hue-rotate(0deg) invert(0);\r\n        transform: translate(0, 0) scale(1);\n}\n}\r\n\r\n/* Glitch оверлеи для дополнительных эффектов */\n.glitch-overlay[data-v-bf48d66c] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 100%;\r\n    background: inherit;\r\n    opacity: 0;\r\n    mix-blend-mode: screen;\r\n    pointer-events: none;\r\n    z-index: 3;\n}\n.glitch-overlay-1[data-v-bf48d66c] {\r\n    background: linear-gradient(90deg, \r\n        transparent 0%, \r\n        rgba(0, 255, 255, 0.3) 25%,\r\n        transparent 50%,\r\n        rgba(255, 0, 110, 0.3) 75%,\r\n        transparent 100%);\r\n    animation: glitch-overlay-1-data-v-bf48d66c 6s linear infinite;\n}\n.glitch-overlay-2[data-v-bf48d66c] {\r\n    background: linear-gradient(90deg, \r\n        transparent 0%, \r\n        rgba(255, 255, 0, 0.2) 30%,\r\n        transparent 60%,\r\n        rgba(0, 255, 255, 0.2) 90%,\r\n        transparent 100%);\r\n    animation: glitch-overlay-2-data-v-bf48d66c 4s linear infinite reverse;\n}\n.glitch-overlay-3[data-v-bf48d66c] {\r\n    background: \r\n        repeating-linear-gradient(0deg, \r\n            transparent, \r\n            transparent 2px, \r\n            rgba(255, 0, 110, 0.1) 2px, \r\n            rgba(255, 0, 110, 0.1) 4px);\r\n    animation: glitch-overlay-3-data-v-bf48d66c 8s ease-in-out infinite;\n}\n@keyframes glitch-overlay-1-data-v-bf48d66c {\n0%, 85%, 100% {\r\n        opacity: 0;\r\n        transform: translateX(0);\n}\n5% {\r\n        opacity: 0.8;\r\n        transform: translateX(-5px);\n}\n6% {\r\n        opacity: 0;\r\n        transform: translateX(5px);\n}\n15% {\r\n        opacity: 0.6;\r\n        transform: translateX(-3px);\n}\n16% {\r\n        opacity: 0;\r\n        transform: translateX(0);\n}\n46% {\r\n        opacity: 1;\r\n        transform: translateX(-10px);\n}\n47% {\r\n        opacity: 0.7;\r\n        transform: translateX(10px);\n}\n48% {\r\n        opacity: 0;\r\n        transform: translateX(0);\n}\n}\n@keyframes glitch-overlay-2-data-v-bf48d66c {\n0%, 90%, 100% {\r\n        opacity: 0;\r\n        transform: translateX(0) translateY(0);\n}\n10% {\r\n        opacity: 0.5;\r\n        transform: translateX(3px) translateY(-3px);\n}\n11% {\r\n        opacity: 0;\r\n        transform: translateX(0) translateY(0);\n}\n50% {\r\n        opacity: 0.4;\r\n        transform: translateX(-3px) translateY(3px);\n}\n51% {\r\n        opacity: 0;\r\n        transform: translateX(0) translateY(0);\n}\n}\n@keyframes glitch-overlay-3-data-v-bf48d66c {\n0%, 88%, 100% {\r\n        opacity: 0;\r\n        transform: scaleY(1);\n}\n3% {\r\n        opacity: 0.6;\r\n        transform: scaleY(1.1) skew(2deg);\n}\n4% {\r\n        opacity: 0;\r\n        transform: scaleY(1);\n}\n45% {\r\n        opacity: 0;\r\n        transform: scaleY(1);\n}\n46% {\r\n        opacity: 0.8;\r\n        transform: scaleY(0.9) skew(-2deg);\n}\n47% {\r\n        opacity: 0.5;\r\n        transform: scaleY(1.05) skew(1deg);\n}\n48% {\r\n        opacity: 0;\r\n        transform: scaleY(1);\n}\n}\n.image-scanner[data-v-bf48d66c] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: -100%;\r\n    width: 100%;\r\n    height: 100%;\r\n    background: linear-gradient(90deg, \r\n        transparent, \r\n        rgba(0, 255, 255, 0.4), \r\n        transparent);\r\n    animation: image-scan-data-v-bf48d66c 4s linear infinite;\r\n    z-index: 4;\r\n    pointer-events: none;\r\n    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);\n}\n@keyframes image-scan-data-v-bf48d66c {\n0% { left: -100%;\n}\n100% { left: 100%;\n}\n}\r\n\r\n/* Статический шум эффект */\n.character-static[data-v-bf48d66c] {\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 100%;\r\n    background-image: \r\n        repeating-linear-gradient(0deg, \r\n            rgba(0, 255, 255, 0.03) 0px, \r\n            transparent 1px, \r\n            transparent 2px, \r\n            rgba(255, 0, 110, 0.03) 2px),\r\n        repeating-linear-gradient(90deg, \r\n            rgba(255, 255, 0, 0.02) 0px, \r\n            transparent 1px, \r\n            transparent 2px, \r\n            rgba(0, 255, 255, 0.02) 2px);\r\n    opacity: 0.3;\r\n    animation: static-noise-data-v-bf48d66c 0.1s linear infinite;\r\n    pointer-events: none;\r\n    z-index: 1;\r\n    mix-blend-mode: overlay;\n}\n@keyframes static-noise-data-v-bf48d66c {\n0% {\r\n        background-position: 0 0, 0 0;\n}\n100% {\r\n        background-position: 10px 10px, -10px -10px;\n}\n}\n@media (max-width: 980px) {\n.header-image-wrapper[data-v-bf48d66c] {\r\n        left: 100px;\r\n        right: unset;\r\n        height: auto;\n}\n.character-container[data-v-bf48d66c] {\r\n        height: 160%;\r\n        top: unset;\r\n        bottom: -600px;\r\n        left: 0;\r\n        right: unset;\r\n        transform: none;\n}\n.header-image[data-v-bf48d66c] {\r\n        filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.4));\r\n        height: 160%;\n}\n}\n.pulse-button[data-v-bf48d66c] {\r\n    animation: button-pulse-data-v-bf48d66c 3s ease-in-out infinite;\n}\n@keyframes button-pulse-data-v-bf48d66c {\n0%, 100% {\r\n        box-shadow: 0 0 0 0 rgba(255, 0, 110, 0.7);\n}\n50% {\r\n        box-shadow: 0 0 0 10px rgba(255, 0, 110, 0);\n}\n}\n.buttons[data-v-bf48d66c] {\r\n    display: flex;\r\n    gap: 20px;\r\n    flex-wrap: wrap;\n}\n@media (max-width: 980px) {\n.buttons[data-v-bf48d66c] {\r\n        flex-direction: column;\n}\n.buttons button[data-v-bf48d66c] {\r\n        width: 100%;\n}\n}\r\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -28672,6 +29718,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_style_index_0_id_f2b6376c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_style_index_0_id_f2b6376c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_style_index_0_id_f2b6376c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Navigator.vue?vue&type=style&index=0&id=27e6d0fc&scoped=true&lang=css&":
 /*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Navigator.vue?vue&type=style&index=0&id=27e6d0fc&scoped=true&lang=css& ***!
@@ -28699,6 +29775,126 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Navigator_vue_vue_type_style_index_0_id_27e6d0fc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_style_index_0_id_77d6c8ca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_style_index_0_id_77d6c8ca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_style_index_0_id_77d6c8ca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_style_index_0_id_4607f55a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_style_index_0_id_4607f55a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_style_index_0_id_4607f55a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_style_index_0_id_7f2930d8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_style_index_0_id_7f2930d8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_style_index_0_id_7f2930d8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_style_index_0_id_bf48d66c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css& */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css&");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_style_index_0_id_bf48d66c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_style_index_0_id_bf48d66c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
 
 /***/ }),
 
@@ -39692,7 +40888,25 @@ var render = function () {
         ]),
       ]),
       _vm._v(" "),
-      _c(_vm.currentComponent, { tag: "component" }),
+      _c(
+        "keep-alive",
+        {
+          attrs: {
+            include: [
+              "About",
+              "Organizers",
+              "Jury",
+              "Partners",
+              "Shops",
+              "Schedules",
+              "Prices",
+              "LectureSchedules",
+            ],
+          },
+        },
+        [_c(_vm.currentComponent, { tag: "component" })],
+        1
+      ),
     ],
     1
   )
@@ -39727,180 +40941,287 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", [
-      _c(
-        "section",
-        { staticClass: "Contacts pf cyber-razor-top bg-dark fg-white p-3" },
-        [
-          _c("div", { staticClass: "container" }, [
-            _c("div", { staticClass: "content" }, [
-              _c("div", { staticClass: "items" }, [
-                _c("div", { staticClass: "item" }, [
-                  _c("div", { staticClass: "location" }, [
-                    _c("div", { staticClass: "text" }, [
-                      _c("h1", { staticClass: "t-t-h" }, [
-                        _vm._v(
-                          "\n                                    ДЕ МИ ЗНАХОДИМОСЬ\n                                "
-                        ),
+    return _c(
+      "section",
+      { staticClass: "Contacts pf cyber-razor-top fg-white p-3" },
+      [
+        _c("div", { staticClass: "news-bg-effects" }, [
+          _c("div", { staticClass: "news-grid-overlay" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "news-scan-line" }),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "container" }, [
+          _c("div", { staticClass: "content" }, [
+            _c("div", { staticClass: "section-header" }, [
+              _c("div", { staticClass: "terminal-header" }, [
+                _c("span", { staticClass: "prompt-symbol" }, [_vm._v("$")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "terminal-text" }, [
+                  _vm._v("./contacts --location --info"),
+                ]),
+                _vm._v(" "),
+                _c("span", { staticClass: "cursor-blink" }, [_vm._v("_")]),
+              ]),
+              _vm._v(" "),
+              _c("h1", { staticClass: "section-title" }, [
+                _c("span", { staticClass: "title-accent" }, [_vm._v("[")]),
+                _vm._v("\n                    КОНТАКТИ\n                    "),
+                _c("span", { staticClass: "title-accent" }, [_vm._v("]")]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "title-underline" }),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "contacts-content-wrapper" }, [
+              _c("div", { staticClass: "location-card" }, [
+                _c("div", { staticClass: "card-border" }),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-glow" }),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-number" }, [_vm._v("#01")]),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-header" }, [
+                  _c("div", { staticClass: "card-tag" }, [_vm._v("LOCATION")]),
+                  _vm._v(" "),
+                  _c("h2", { staticClass: "card-title" }, [
+                    _vm._v("ДЕ МИ ЗНАХОДИМОСЬ"),
+                  ]),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-content" }, [
+                  _c("p", { staticClass: "description" }, [
+                    _c("b", [
+                      _vm._v(
+                        'VOLUME Club та ПК "Росток" (вул. Гарматна, 26/2)'
+                      ),
+                    ]),
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "map" }, [
+                    _c("iframe", {
+                      staticStyle: { border: "0" },
+                      attrs: {
+                        src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158.792827830795!2d30.432016400000002!3d50.4469632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cc3d0aa7a229%3A0x406626502f5d716d!2sVolume%20Club!5e0!3m2!1suk!2sua!4v1748435263111!5m2!1suk!2sua",
+                        allowfullscreen: "",
+                        loading: "lazy",
+                        referrerpolicy: "no-referrer-when-downgrade",
+                      },
+                    }),
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "a",
+                    {
+                      staticClass: "card-action",
+                      attrs: {
+                        href: "https://maps.app.goo.gl/Nhu5FXpwJd5qce3P9",
+                        target: "_blank",
+                      },
+                    },
+                    [
+                      _c(
+                        "button",
+                        { staticClass: "cyber-button-small bg-blue fg-white" },
+                        [
+                          _vm._v(
+                            "\n                                Подивитись на карті\n                                "
+                          ),
+                          _c("span", { staticClass: "glitchtext" }, [
+                            _vm._v("Вперед"),
+                          ]),
+                          _vm._v(" "),
+                          _c("span", { staticClass: "tag fg-white" }, [
+                            _vm._v("AW"),
+                          ]),
+                        ]
+                      ),
+                    ]
+                  ),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-tech-lines" }, [
+                  _c("div", { staticClass: "tech-line line-top" }),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "tech-line line-right" }),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "tech-line line-bottom" }),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "tech-line line-left" }),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "info-card" }, [
+                _c("div", { staticClass: "card-border" }),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-glow" }),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-number" }, [_vm._v("#02")]),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-header" }, [
+                  _c("div", { staticClass: "card-tag" }, [_vm._v("CONTACTS")]),
+                  _vm._v(" "),
+                  _c("h2", { staticClass: "card-title" }, [
+                    _vm._v("Контактна інформація"),
+                  ]),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "card-content" }, [
+                  _c("p", { staticClass: "description" }, [
+                    _vm._v(
+                      "\n                            Якщо у Вас виникли питання, ми вам допоможемо!\n                        "
+                    ),
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "contacts-list" }, [
+                    _c("div", { staticClass: "contact-item" }, [
+                      _c("div", { staticClass: "contact-header" }, [
+                        _c("span", { staticClass: "contact-icon" }, [
+                          _vm._v("📞"),
+                        ]),
+                        _vm._v(" "),
+                        _c("h5", [_vm._v("Організатор")]),
                       ]),
                       _vm._v(" "),
-                      _c("p", [
-                        _c("b", [
+                      _c("div", { staticClass: "contact-links" }, [
+                        _c("a", { attrs: { href: "tel:0931490996" } }, [
+                          _c("i", { staticClass: "fa-solid fa-phone" }),
                           _vm._v(
-                            'VOLUME Club та ПК "Росток" (вул. Гарматна, 26/2)'
+                            " +38 (093) 149-09-96\n                                    "
+                          ),
+                        ]),
+                        _vm._v(" "),
+                        _c("a", { attrs: { href: "tel:0674445567" } }, [
+                          _c("i", { staticClass: "fa-solid fa-phone" }),
+                          _vm._v(
+                            " +38 (067) 444-55-67\n                                    "
+                          ),
+                        ]),
+                        _vm._v(" "),
+                        _c(
+                          "a",
+                          {
+                            attrs: {
+                              href: "https://t.me/LinaNiceGuys",
+                              target: "_blank",
+                            },
+                          },
+                          [
+                            _c("i", { staticClass: "fa-brands fa-telegram" }),
+                            _vm._v(
+                              " LinaNiceGuys\n                                    "
+                            ),
+                          ]
+                        ),
+                      ]),
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "contact-item" }, [
+                      _c("div", { staticClass: "contact-header" }, [
+                        _c("span", { staticClass: "contact-icon" }, [
+                          _vm._v("💃"),
+                        ]),
+                        _vm._v(" "),
+                        _c("h5", [_vm._v("Танці")]),
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "contact-links" }, [
+                        _c("a", { attrs: { href: "tel:0936651236" } }, [
+                          _c("i", { staticClass: "fa-solid fa-phone" }),
+                          _vm._v(
+                            " +38 (093) 665-12-36\n                                    "
                           ),
                         ]),
                       ]),
                     ]),
                     _vm._v(" "),
-                    _c("div", { staticClass: "map" }, [
-                      _c("iframe", {
-                        staticStyle: { border: "0" },
-                        attrs: {
-                          src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158.792827830795!2d30.432016400000002!3d50.4469632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cc3d0aa7a229%3A0x406626502f5d716d!2sVolume%20Club!5e0!3m2!1suk!2sua!4v1748435263111!5m2!1suk!2sua",
-                          allowfullscreen: "",
-                          loading: "lazy",
-                          referrerpolicy: "no-referrer-when-downgrade",
-                        },
-                      }),
-                    ]),
-                    _vm._v(" "),
-                    _c(
-                      "a",
-                      {
-                        attrs: {
-                          href: "https://maps.app.goo.gl/Nhu5FXpwJd5qce3P9",
-                          target: "_blank",
-                        },
-                      },
-                      [
+                    _c("div", { staticClass: "contact-item" }, [
+                      _c("div", { staticClass: "contact-header" }, [
+                        _c("span", { staticClass: "contact-icon" }, [
+                          _vm._v("🎤"),
+                        ]),
+                        _vm._v(" "),
+                        _c("h5", [_vm._v("Вокал")]),
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "contact-links" }, [
+                        _c("a", { attrs: { href: "tel:0990750403" } }, [
+                          _c("i", { staticClass: "fa-solid fa-phone" }),
+                          _vm._v(
+                            " +38 (099) 075-04-03\n                                    "
+                          ),
+                        ]),
+                        _vm._v(" "),
                         _c(
-                          "button",
+                          "a",
                           {
-                            staticClass: "cyber-button-small bg-blue fg-white",
+                            attrs: {
+                              href: "https://t.me/annie_sweety",
+                              target: "_blank",
+                            },
                           },
                           [
+                            _c("i", { staticClass: "fa-brands fa-telegram" }),
                             _vm._v(
-                              "\n                                    Подивитись на карті\n                                    "
+                              " annie_sweety\n                                    "
                             ),
-                            _c("span", { staticClass: "glitchtext" }, [
-                              _vm._v("Вперед"),
-                            ]),
-                            _vm._v(" "),
-                            _c("span", { staticClass: "tag fg-white" }, [
-                              _vm._v("AW"),
-                            ]),
                           ]
                         ),
-                      ]
-                    ),
+                      ]),
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "contact-item" }, [
+                      _c("div", { staticClass: "contact-header" }, [
+                        _c("span", { staticClass: "contact-icon" }, [
+                          _vm._v("🎭"),
+                        ]),
+                        _vm._v(" "),
+                        _c("h5", [_vm._v("Косплей")]),
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "contact-links" }, [
+                        _c("a", { attrs: { href: "tel:0979975256" } }, [
+                          _c("i", { staticClass: "fa-solid fa-phone" }),
+                          _vm._v(
+                            " 0979975256\n                                    "
+                          ),
+                        ]),
+                        _vm._v(" "),
+                        _c(
+                          "a",
+                          {
+                            attrs: {
+                              href: "https://t.me/FD_Luna_D",
+                              target: "_blank",
+                            },
+                          },
+                          [
+                            _c("i", { staticClass: "fa-brands fa-telegram" }),
+                            _vm._v(
+                              " FD_Luna_D\n                                    "
+                            ),
+                          ]
+                        ),
+                      ]),
+                    ]),
                   ]),
                 ]),
                 _vm._v(" "),
-                _c("div", { staticClass: "item" }, [
-                  _c("div", { staticClass: "text" }, [
-                    _c("h1", { staticClass: "t-t-h" }, [
-                      _vm._v(
-                        "\n                                Контактна інформація\n                            "
-                      ),
-                    ]),
-                    _vm._v(" "),
-                    _c("p", [
-                      _vm._v(
-                        "\n                                Якщо у Вас виникли питання, ми вам допоможемо!\n                            "
-                      ),
-                    ]),
-                  ]),
+                _c("div", { staticClass: "card-tech-lines" }, [
+                  _c("div", { staticClass: "tech-line line-top" }),
                   _vm._v(" "),
-                  _c("ul", [
-                    _c("li", [
-                      _c("h5", [_vm._v("Організатор")]),
-                      _vm._v(" "),
-                      _c("a", { attrs: { href: "tel:0931490996" } }, [
-                        _c("i", { staticClass: "fa-solid fa-phone" }),
-                        _vm._v(
-                          " +38 (093) 149-09-96\n                                "
-                        ),
-                      ]),
-                      _vm._v(" "),
-                      _c("a", { attrs: { href: "tel:0674445567" } }, [
-                        _c("i", { staticClass: "fa-solid fa-phone" }),
-                        _vm._v(
-                          " +38 (067) 444-55-67\n                                "
-                        ),
-                      ]),
-                      _vm._v(" "),
-                      _c(
-                        "a",
-                        {
-                          attrs: {
-                            href: "https://t.me/LinaNiceGuys",
-                            target: "_blank",
-                          },
-                        },
-                        [
-                          _c("i", { staticClass: "fa-brands fa-telegram" }),
-                          _vm._v(
-                            " LinaNiceGuys\n                                "
-                          ),
-                        ]
-                      ),
-                    ]),
-                    _vm._v(" "),
-                    _c("li", [
-                      _c("h5", [_vm._v("Танці")]),
-                      _vm._v(" "),
-                      _c("a", { attrs: { href: "tel:0936651236" } }, [
-                        _c("i", { staticClass: "fa-solid fa-phone" }),
-                        _vm._v(
-                          " +38 (093) 665-12-36\n                                "
-                        ),
-                      ]),
-                    ]),
-                    _vm._v(" "),
-                    _c("li", [
-                      _c("h5", [_vm._v("Вокал")]),
-                      _vm._v(" "),
-                      _c("a", { attrs: { href: "tel:0990750403" } }, [
-                        _c("i", { staticClass: "fa-solid fa-phone" }),
-                        _vm._v(
-                          " +38 (099) 075-04-03\n                                "
-                        ),
-                      ]),
-                      _vm._v(" "),
-                      _c(
-                        "a",
-                        { attrs: { href: "https://t.me/annie_sweety" } },
-                        [
-                          _c("i", { staticClass: "fa-brands fa-telegram" }),
-                          _vm._v(
-                            " annie_sweety \n                                "
-                          ),
-                        ]
-                      ),
-                    ]),
-                    _vm._v(" "),
-                    _c("li", [
-                      _c("h5", [_vm._v("Косплей")]),
-                      _vm._v(" "),
-                      _c("a", { attrs: { href: "tel:0979975256" } }, [
-                        _c("i", { staticClass: "fa-solid fa-phone" }),
-                        _vm._v(" 0979975256\n                                "),
-                      ]),
-                      _vm._v(" "),
-                      _c("a", { attrs: { href: "https://t.me/FD_Luna_D" } }, [
-                        _c("i", { staticClass: "fa-brands fa-telegram" }),
-                        _vm._v(" FD_Luna_D\n                                "),
-                      ]),
-                    ]),
-                  ]),
+                  _c("div", { staticClass: "tech-line line-right" }),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "tech-line line-bottom" }),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "tech-line line-left" }),
                 ]),
               ]),
             ]),
           ]),
-        ]
-      ),
-    ])
+        ]),
+      ]
+    )
   },
 ]
 render._withStripped = true
@@ -39976,10 +41297,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&":
-/*!****************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=template&id=f2b6376c& ***!
-  \****************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -39994,20 +41315,69 @@ var render = function () {
   var _c = _vm._self._c || _h
   return _c(
     "div",
+    { staticClass: "home-page" },
     [
       _c("Header"),
       _vm._v(" "),
       _c("News"),
       _vm._v(" "),
+      _c("CTABlock", {
+        attrs: {
+          title: "Дізнайся більше про фестиваль",
+          description:
+            "Ознайомся з інформацією про організаторів, журі, партнерів та магазини",
+          "button-text": "Інформація",
+          to: "/about",
+          icon: "fa-solid fa-info-circle",
+          variant: "default",
+        },
+      }),
+      _vm._v(" "),
       _c("About"),
+      _vm._v(" "),
+      _c("CTABlock", {
+        attrs: {
+          title: "Подивись розклад заходів",
+          description:
+            "Заплануй свій візит на фестиваль та не пропусти улюблені події",
+          "button-text": "Переглянути розклад",
+          to: "/schedule",
+          icon: "fa-solid fa-calendar-days",
+          variant: "variant-alt",
+        },
+      }),
       _vm._v(" "),
       _c("FormsGroup"),
       _vm._v(" "),
       _c("Partners"),
       _vm._v(" "),
+      _c("CTABlock", {
+        attrs: {
+          title: "Переглянь новини",
+          description: "Стеж за останніми подіями та анонсами фестивалю",
+          "button-text": "Всі новини",
+          to: "/news",
+          icon: "fa-solid fa-newspaper",
+          variant: "default",
+        },
+      }),
+      _vm._v(" "),
       _c("Organizers"),
       _vm._v(" "),
+      _c("CTABlock", {
+        attrs: {
+          title: "Зв'яжись з нами",
+          description: "Маєш питання? Ми завжди на зв'язку!",
+          "button-text": "Контакти",
+          to: "/contacts",
+          icon: "fa-solid fa-map-location-dot",
+          variant: "variant-alt",
+        },
+      }),
+      _vm._v(" "),
       _c("contacts-section"),
+      _vm._v(" "),
+      _c("Footer"),
     ],
     1
   )
@@ -40064,112 +41434,118 @@ var render = function () {
     "div",
     {
       staticClass: "header",
-      staticStyle: { padding: "0.5rem 0" },
+      class: { scrolled: _vm.isScrolled },
       attrs: { id: "header" },
     },
     [
+      _c("div", { staticClass: "header-top-line" }),
+      _vm._v(" "),
       _c("nav", { staticClass: "navigator", class: { open: _vm.isOpen } }, [
-        _vm._m(0),
-        _vm._v(" "),
         _c(
           "div",
-          {
-            staticClass: "burger",
-            staticStyle: { padding: "0 2rem" },
-            on: { click: _vm.toggleMenu },
-          },
-          [_c("div"), _vm._v(" "), _c("div"), _vm._v(" "), _c("div")]
+          { staticClass: "logo-wrapper", attrs: { id: "logo-name" } },
+          [
+            _c(
+              "router-link",
+              { staticClass: "logo-link", attrs: { to: "/" } },
+              [
+                _c("h1", { staticClass: "logo-title" }, [_vm._v("ASIAN WAVE")]),
+                _vm._v(" "),
+                _c("small", { staticClass: "logo-subtitle" }, [
+                  _vm._v("- Твій фестиваль!"),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "logo-underline" }),
+              ]
+            ),
+          ],
+          1
         ),
         _vm._v(" "),
-        _c("ul", { staticStyle: { width: "100%" } }, [
-          _c(
-            "li",
-            [_c("router-link", { attrs: { to: "/" } }, [_vm._v("ГОЛОВНА")])],
-            1
-          ),
+        _c("div", { staticClass: "burger", on: { click: _vm.toggleMenu } }, [
+          _c("div", { staticClass: "burger-line" }),
           _vm._v(" "),
-          _c(
-            "li",
-            [
-              _c("router-link", { attrs: { to: "/about" } }, [
-                _vm._v("ІНФОРМАЦІЯ"),
-              ]),
-            ],
-            1
-          ),
+          _c("div", { staticClass: "burger-line" }),
           _vm._v(" "),
-          _c(
-            "li",
-            [
-              _c("router-link", { attrs: { to: "/schedule" } }, [
-                _vm._v("РОЗКЛАД"),
-              ]),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "li",
-            [_c("router-link", { attrs: { to: "/news" } }, [_vm._v("НОВИНИ")])],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "li",
-            [
-              _c("router-link", { attrs: { to: "/contacts" } }, [
-                _vm._v("КОНТАКТИ ТА ЛОКАЦІЯ"),
-              ]),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("li", { staticStyle: { "margin-left": "auto" } }, [
-            _c(
-              "div",
-              { staticClass: "buttons" },
-              [
-                _vm._m(1),
-                _vm._v(" "),
-                _c("router-link", { attrs: { to: "/questionnaire" } }, [
+          _c("div", { staticClass: "burger-line" }),
+        ]),
+        _vm._v(" "),
+        _c(
+          "ul",
+          { staticClass: "nav-links" },
+          [
+            _vm._l(_vm.navLinks, function (link, index) {
+              return _c(
+                "li",
+                { key: index, style: { animationDelay: index * 0.1 + "s" } },
+                [
                   _c(
-                    "button",
-                    { staticClass: "cyber-button-small bg-blue fg-white" },
+                    "router-link",
+                    {
+                      staticClass: "nav-link",
+                      attrs: { to: link.to },
+                      on: { click: _vm.closeMenu },
+                    },
                     [
-                      _vm._v(
-                        "\n                            Подати заявку\n                            "
-                      ),
-                      _c("span", { staticClass: "glitchtext" }, [
-                        _vm._v("Вперед"),
+                      _c("span", { staticClass: "link-text" }, [
+                        _vm._v(_vm._s(link.text)),
                       ]),
                       _vm._v(" "),
-                      _c("span", { staticClass: "tag fg-white" }, [
-                        _vm._v("AW"),
-                      ]),
+                      _c("span", { staticClass: "link-indicator" }),
                     ]
                   ),
-                ]),
-              ],
-              1
-            ),
-          ]),
-        ]),
+                ],
+                1
+              )
+            }),
+            _vm._v(" "),
+            _c("li", { staticClass: "nav-buttons" }, [
+              _c(
+                "div",
+                { staticClass: "buttons" },
+                [
+                  _vm._m(0),
+                  _vm._v(" "),
+                  _c(
+                    "router-link",
+                    {
+                      attrs: { to: "/questionnaire" },
+                      on: { click: _vm.closeMenu },
+                    },
+                    [
+                      _c(
+                        "button",
+                        {
+                          staticClass:
+                            "cyber-button-small bg-blue fg-white nav-button",
+                        },
+                        [
+                          _vm._v(
+                            "\n                            Подати заявку\n                            "
+                          ),
+                          _c("span", { staticClass: "glitchtext" }, [
+                            _vm._v("Вперед"),
+                          ]),
+                          _vm._v(" "),
+                          _c("span", { staticClass: "tag fg-white" }, [
+                            _vm._v("AW"),
+                          ]),
+                        ]
+                      ),
+                    ]
+                  ),
+                ],
+                1
+              ),
+            ]),
+          ],
+          2
+        ),
       ]),
     ]
   )
 }
 var staticRenderFns = [
-  function () {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { attrs: { id: "logo-name" } }, [
-      _c("a", { attrs: { href: "/" } }, [
-        _c("h1", [_vm._v("ASIAN WAVE")]),
-        _c("small", [_vm._v("- Твій фестиваль!")]),
-      ]),
-    ])
-  },
   function () {
     var _vm = this
     var _h = _vm.$createElement
@@ -40183,14 +41559,18 @@ var staticRenderFns = [
         },
       },
       [
-        _c("button", { staticClass: "cyber-button-small bg-red fg-white" }, [
-          _vm._v(
-            "\n                            Квиток\n                            "
-          ),
-          _c("span", { staticClass: "glitchtext" }, [_vm._v("Вперед")]),
-          _vm._v(" "),
-          _c("span", { staticClass: "tag fg-white" }, [_vm._v("AW")]),
-        ]),
+        _c(
+          "button",
+          { staticClass: "cyber-button-small bg-red fg-white nav-button" },
+          [
+            _vm._v(
+              "\n                            Квиток\n                            "
+            ),
+            _c("span", { staticClass: "glitchtext" }, [_vm._v("Вперед")]),
+            _vm._v(" "),
+            _c("span", { staticClass: "tag fg-white" }, [_vm._v("AW")]),
+          ]
+        ),
       ]
     )
   },
@@ -40224,42 +41604,121 @@ var render = function () {
       [
         _c("div", { staticClass: "container" }, [
           _c("div", { staticClass: "content" }, [
-            _c(
-              "div",
-              { staticClass: "news-list-grid" },
-              _vm._l(_vm.news, function (item, index) {
-                return _c(
+            _vm.news.length === 0
+              ? _c(
                   "div",
                   {
-                    key: item.id,
-                    staticClass: "news-item",
-                    class: { "first-item": index === 0 },
+                    staticClass: "text empty-page",
+                    staticStyle: { "text-align": "left", padding: "25px 0" },
                   },
                   [
-                    _c("router-link", { attrs: { to: "/news/" + item.url } }, [
-                      _c("div", { staticClass: "backdrop" }, [
-                        _c("img", {
-                          attrs: { src: "/storage/" + item.banner, alt: "" },
-                        }),
-                      ]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "text-content" }, [
-                        _c("h1", [_vm._v(_vm._s(item.name))]),
-                      ]),
+                    _c("h1", { staticClass: "t-t-h" }, [
+                      _vm._v(
+                        "\n                        НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ\n                    "
+                      ),
                     ]),
-                  ],
-                  1
+                    _vm._v(" "),
+                    _vm._m(0),
+                  ]
                 )
-              }),
-              0
-            ),
+              : _c(
+                  "div",
+                  { staticClass: "news-list-grid" },
+                  _vm._l(_vm.news, function (item, index) {
+                    return _c(
+                      "div",
+                      {
+                        key: item.id,
+                        staticClass: "news-item",
+                        class: { "first-item": index === 0 },
+                      },
+                      [
+                        _c(
+                          "router-link",
+                          { attrs: { to: "/news/" + item.url } },
+                          [
+                            _c("div", { staticClass: "backdrop" }, [
+                              item.banner
+                                ? _c("img", {
+                                    attrs: {
+                                      src: "/storage/" + item.banner,
+                                      alt: item.name,
+                                      loading: "lazy",
+                                    },
+                                    on: {
+                                      error: function ($event) {
+                                        return _vm.handleImageError(
+                                          $event,
+                                          item
+                                        )
+                                      },
+                                      load: _vm.handleImageLoad,
+                                    },
+                                  })
+                                : _c(
+                                    "div",
+                                    { staticClass: "banner-placeholder" },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "placeholder-content" },
+                                        [
+                                          _c(
+                                            "span",
+                                            { staticClass: "placeholder-icon" },
+                                            [_vm._v("📰")]
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "span",
+                                            { staticClass: "placeholder-text" },
+                                            [_vm._v("ASIAN WAVE")]
+                                          ),
+                                        ]
+                                      ),
+                                    ]
+                                  ),
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "text-content" }, [
+                              _c("h1", [_vm._v(_vm._s(item.name))]),
+                            ]),
+                          ]
+                        ),
+                      ],
+                      1
+                    )
+                  }),
+                  0
+                ),
           ]),
         ]),
       ]
     ),
   ])
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("p", [
+      _vm._v("\n                        *Стежте за новинами у нашому "),
+      _c(
+        "a",
+        {
+          attrs: {
+            href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+            target: "_blank",
+          },
+        },
+        [_vm._v("інстаграмі")]
+      ),
+      _vm._v(" чи на "),
+      _c("a", { attrs: { href: "/news" } }, [_vm._v("сайті")]),
+    ])
+  },
+]
 render._withStripped = true
 
 
@@ -40282,46 +41741,325 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("div", [
-    _c(
-      "section",
-      { staticClass: "News-page-item pf cyber-razor-top bg-dark fg-white p-3" },
-      [
-        _c("div", { staticClass: "container" }, [
-          _c("div", { staticClass: "content" }, [
-            _vm.newsItem
-              ? _c("div", { staticClass: "news-content" }, [
-                  _c("div", { staticClass: "row row-header" }, [
-                    _c("div", { staticClass: "col-6" }, [
-                      _c("img", {
-                        attrs: {
-                          src: "/storage/" + _vm.newsItem.banner,
-                          alt: { title: _vm.title },
-                        },
-                      }),
-                    ]),
+  return _c(
+    "section",
+    { staticClass: "News-page-item pf cyber-razor-top fg-white p-3" },
+    [
+      _vm._m(0),
+      _vm._v(" "),
+      _c("div", { staticClass: "container" }, [
+        _c("div", { staticClass: "content" }, [
+          !_vm.newsItem
+            ? _c("div", { staticClass: "empty-state" }, [
+                _c("div", { staticClass: "empty-terminal" }, [
+                  _vm._m(1),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "terminal-line" }, [
+                    _c("span", { staticClass: "prompt" }, [_vm._v(">")]),
                     _vm._v(" "),
-                    _c("div", { staticClass: "col-6" }, [
-                      _c("h1", [_vm._v(_vm._s(_vm.newsItem.description))]),
+                    _c(
+                      "span",
+                      { staticClass: "info-text" },
+                      [
+                        _c("router-link", { attrs: { to: "/news" } }, [
+                          _vm._v("Повернутися до новин"),
+                        ]),
+                      ],
+                      1
+                    ),
+                  ]),
+                ]),
+              ])
+            : _c("article", { staticClass: "news-article" }, [
+                _c("div", { staticClass: "article-header" }, [
+                  _c(
+                    "div",
+                    { staticClass: "breadcrumb" },
+                    [
+                      _c("router-link", { attrs: { to: "/" } }, [
+                        _vm._v("ГОЛОВНА"),
+                      ]),
                       _vm._v(" "),
-                      _c("p", [_vm._v(_vm._s(_vm.newsItem.description))]),
+                      _c("span", { staticClass: "separator" }, [_vm._v("/")]),
+                      _vm._v(" "),
+                      _c("router-link", { attrs: { to: "/news" } }, [
+                        _vm._v("НОВИНИ"),
+                      ]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "separator" }, [_vm._v("/")]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "current" }, [
+                        _vm._v(_vm._s(_vm.newsItem.name)),
+                      ]),
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "article-meta" }, [
+                    _c("span", { staticClass: "meta-tag" }, [_vm._v("NEWS")]),
+                    _vm._v(" "),
+                    _c("span", { staticClass: "meta-date" }, [
+                      _vm._v(_vm._s(_vm.formatDate(_vm.newsItem.created_at))),
                     ]),
+                  ]),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "article-hero" }, [
+                  _c("div", { staticClass: "hero-image" }, [
+                    _vm.newsItem.banner
+                      ? _c("img", {
+                          attrs: {
+                            src: "/storage/" + _vm.newsItem.banner,
+                            alt: _vm.newsItem.name,
+                            loading: "eager",
+                          },
+                          on: {
+                            error: function ($event) {
+                              return _vm.handleImageError($event)
+                            },
+                            load: _vm.handleImageLoad,
+                          },
+                        })
+                      : _c("div", { staticClass: "banner-placeholder" }, [
+                          _vm._m(2),
+                        ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "image-overlay" }),
                   ]),
                   _vm._v(" "),
-                  _c("div", { staticClass: "row row-content" }, [
-                    _c("div", { staticClass: "col-6" }, [
-                      _c("div", {
-                        staticClass: "text",
-                        domProps: { innerHTML: _vm._s(_vm.newsItem.content) },
-                      }),
+                  _c("div", { staticClass: "hero-content" }, [
+                    _c("h1", { staticClass: "article-title" }, [
+                      _vm._v(_vm._s(_vm.newsItem.name)),
                     ]),
+                    _vm._v(" "),
+                    _vm.newsItem.description
+                      ? _c("p", { staticClass: "article-excerpt" }, [
+                          _vm._v(_vm._s(_vm.newsItem.description)),
+                        ])
+                      : _vm._e(),
                   ]),
-                ])
-              : _vm._e(),
-          ]),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "article-body" }, [
+                  _c("div", {
+                    staticClass: "article-content",
+                    domProps: { innerHTML: _vm._s(_vm.newsItem.content) },
+                  }),
+                ]),
+                _vm._v(" "),
+                _c(
+                  "div",
+                  { staticClass: "article-footer" },
+                  [
+                    _c(
+                      "router-link",
+                      { staticClass: "back-link", attrs: { to: "/news" } },
+                      [
+                        _c(
+                          "button",
+                          {
+                            staticClass: "cyber-button-small bg-blue fg-white",
+                          },
+                          [
+                            _vm._v(
+                              "\n                            ← ПОВЕРНУТИСЬ ДО НОВИН\n                            "
+                            ),
+                            _c("span", { staticClass: "glitchtext" }, [
+                              _vm._v("BACK"),
+                            ]),
+                            _vm._v(" "),
+                            _c("span", { staticClass: "tag fg-white" }, [
+                              _vm._v("AW"),
+                            ]),
+                          ]
+                        ),
+                      ]
+                    ),
+                  ],
+                  1
+                ),
+              ]),
         ]),
-      ]
-    ),
+      ]),
+    ]
+  )
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "news-bg-effects" }, [
+      _c("div", { staticClass: "news-grid-overlay" }),
+      _vm._v(" "),
+      _c("div", { staticClass: "news-scan-line" }),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "terminal-line" }, [
+      _c("span", { staticClass: "prompt" }, [_vm._v("$")]),
+      _vm._v(" "),
+      _c("span", { staticClass: "error-text" }, [
+        _vm._v("ERROR: News not found"),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "placeholder-content" }, [
+      _c("span", { staticClass: "placeholder-icon" }, [_vm._v("📰")]),
+      _vm._v(" "),
+      _c("span", { staticClass: "placeholder-text" }, [_vm._v("ASIAN WAVE")]),
+    ])
+  },
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true&":
+/*!*********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("transition", { attrs: { name: "preloader-fade" } }, [
+    _vm.isLoading
+      ? _c(
+          "div",
+          { staticClass: "preloader", class: { hiding: _vm.isHiding } },
+          [
+            _c("div", { staticClass: "cyber-grid" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "scan-lines" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "text-ticker" }, [
+              _c(
+                "div",
+                { staticClass: "ticker-content" },
+                _vm._l(_vm.tickerTexts, function (text, index) {
+                  return _c(
+                    "span",
+                    { key: index, staticClass: "ticker-text" },
+                    [
+                      _vm._v(
+                        "\n                    " +
+                          _vm._s(text) +
+                          " • \n                "
+                      ),
+                    ]
+                  )
+                }),
+                0
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "ticker-content" },
+                _vm._l(_vm.tickerTexts, function (text, index) {
+                  return _c(
+                    "span",
+                    { key: index + "dup", staticClass: "ticker-text" },
+                    [
+                      _vm._v(
+                        "\n                    " +
+                          _vm._s(text) +
+                          " • \n                "
+                      ),
+                    ]
+                  )
+                }),
+                0
+              ),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "preloader-content" }, [
+              _c(
+                "h1",
+                {
+                  staticClass: "preloader-title",
+                  class: { "title-active": _vm.showTitle },
+                },
+                [
+                  _c("span", { staticClass: "title-line line-1" }, [
+                    _vm._v("ASIAN"),
+                  ]),
+                  _vm._v(" "),
+                  _c("span", { staticClass: "title-line line-2" }, [
+                    _vm._v("WAVE"),
+                  ]),
+                ]
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                {
+                  staticClass: "terminal-output",
+                  class: { "terminal-active": _vm.showTerminal },
+                },
+                [
+                  _vm._l(_vm.visibleLines, function (line, index) {
+                    return _c(
+                      "div",
+                      {
+                        key: index,
+                        staticClass: "terminal-line",
+                        style: { animationDelay: index * 0.1 + "s" },
+                      },
+                      [
+                        _c("span", { staticClass: "terminal-prompt" }, [
+                          _vm._v("$"),
+                        ]),
+                        _vm._v(" "),
+                        _c("span", { staticClass: "terminal-text" }, [
+                          _vm._v(_vm._s(line)),
+                        ]),
+                      ]
+                    )
+                  }),
+                  _vm._v(" "),
+                  _vm.showTerminal
+                    ? _c("div", { staticClass: "terminal-cursor" })
+                    : _vm._e(),
+                ],
+                2
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "progress-section" }, [
+                _c("div", { staticClass: "progress-bar-wrapper" }, [
+                  _c("div", {
+                    staticClass: "progress-bar",
+                    style: { width: _vm.progress + "%" },
+                  }),
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "progress-text" }, [
+                  _vm._v(_vm._s(Math.round(_vm.progress)) + "%"),
+                ]),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "scan-beam" }),
+          ]
+        )
+      : _vm._e(),
   ])
 }
 var staticRenderFns = []
@@ -40376,22 +42114,19 @@ var render = function () {
     "section",
     { staticClass: "About pf cyber-razor-top bg-dark fg-white p-3" },
     [
+      _vm._m(0),
+      _vm._v(" "),
       _c("div", { staticClass: "container" }, [
-        _c("img", {
-          attrs: {
-            src: "/storage/source/persone/Picsart_25-03-28_21-56-27-651.png",
-            alt: "",
-          },
-        }),
-        _vm._v(" "),
         _c("div", { staticClass: "content" }, [
-          _vm._m(0),
+          _vm._m(1),
+          _vm._v(" "),
+          _vm._m(2),
           _vm._v(" "),
           _c(
             "div",
-            { staticClass: "buttons" },
+            { staticClass: "section-footer" },
             [
-              _vm._m(1),
+              _vm._m(3),
               _vm._v(" "),
               _c("router-link", { attrs: { to: "/questionnaire" } }, [
                 _c(
@@ -40399,7 +42134,7 @@ var render = function () {
                   { staticClass: "cyber-button-small bg-red fg-white" },
                   [
                     _vm._v(
-                      "\n                        Подати заявку\n                        "
+                      "\n                        ПОДАТИ ЗАЯВКУ\n                        "
                     ),
                     _c("span", { staticClass: "glitchtext" }, [
                       _vm._v("Вперед"),
@@ -40422,23 +42157,255 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "text" }, [
-      _c("h1", [_vm._v("Про нас")]),
+    return _c("div", { staticClass: "news-bg-effects" }, [
+      _c("div", { staticClass: "news-grid-overlay" }),
       _vm._v(" "),
-      _c("p", [
-        _vm._v(
-          "\n                    Це дводенний фестиваль для поціновувачів аніме та\n                    косплею, азіатської культури та гік тусовок. Простір, де\n                    можна зустрітись з цікавими людьми, поринути в атмосферу\n                    свята та креативу."
-        ),
-        _c("br"),
-        _c("br"),
-        _vm._v(
-          "\n\n                    Пропонуємо разом з нами насолодитися насиченою\n                    програмою нашого фестивалю та гарно провести ці теплі осінні дні."
-        ),
-        _c("br"),
-        _c("br"),
-        _vm._v(
-          "\n\n                    На вас чекає косплей дефіле, вокальні виступи, к-поп кавер\n                    денс, настільні ігри, фотозони, памп та аркадні автомати,\n                    ярмарка, жива музика, дискотека під улюблені треки, безліч\n                    цікавих конкурсів та крутих призів, та ще багато всього.\n                "
-        ),
+      _c("div", { staticClass: "news-scan-line" }),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "section-header" }, [
+      _c("div", { staticClass: "terminal-header" }, [
+        _c("span", { staticClass: "prompt-symbol" }, [_vm._v("$")]),
+        _vm._v(" "),
+        _c("span", { staticClass: "terminal-text" }, [
+          _vm._v("./about --info --festival"),
+        ]),
+        _vm._v(" "),
+        _c("span", { staticClass: "cursor-blink" }, [_vm._v("_")]),
+      ]),
+      _vm._v(" "),
+      _c("h1", { staticClass: "section-title" }, [
+        _c("span", { staticClass: "title-accent" }, [_vm._v("[")]),
+        _vm._v("\n                    ПРО НАС\n                    "),
+        _c("span", { staticClass: "title-accent" }, [_vm._v("]")]),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "title-underline" }),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "about-content-wrapper" }, [
+      _c("div", { staticClass: "character-card" }, [
+        _c("div", { staticClass: "card-border" }),
+        _vm._v(" "),
+        _c("div", { staticClass: "card-glow" }),
+        _vm._v(" "),
+        _c("div", { staticClass: "character-container" }, [
+          _c("img", {
+            staticClass: "character-image",
+            attrs: {
+              src: "/storage/source/persone/Picsart_25-03-28_21-56-27-651.png",
+              alt: "ASIAN WAVE Character",
+            },
+          }),
+          _vm._v(" "),
+          _c("div", { staticClass: "character-scan-effect" }),
+          _vm._v(" "),
+          _c("div", {
+            staticClass: "character-glitch-overlay glitch-overlay-1",
+          }),
+          _vm._v(" "),
+          _c("div", {
+            staticClass: "character-glitch-overlay glitch-overlay-2",
+          }),
+          _vm._v(" "),
+          _c("div", {
+            staticClass: "character-glitch-overlay glitch-overlay-3",
+          }),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "card-tech-lines" }, [
+          _c("div", { staticClass: "tech-line line-top" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "tech-line line-right" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "tech-line line-bottom" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "tech-line line-left" }),
+        ]),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "info-cards" }, [
+        _c("div", { staticClass: "info-card" }, [
+          _c("div", { staticClass: "card-border" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-glow" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-number" }, [_vm._v("#01")]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-header" }, [
+            _c("span", { staticClass: "card-tag" }, [_vm._v("INFO")]),
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-content" }, [
+            _c("div", { staticClass: "info-line" }, [
+              _c("span", { staticClass: "info-label" }, [_vm._v("Фестиваль:")]),
+              _vm._v(" "),
+              _c("span", { staticClass: "info-value" }, [
+                _vm._v("ASIAN WAVE 2025"),
+              ]),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "info-line" }, [
+              _c("span", { staticClass: "info-label" }, [
+                _vm._v("Тривалість:"),
+              ]),
+              _vm._v(" "),
+              _c("span", { staticClass: "info-value" }, [_vm._v("2 дні")]),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "info-line" }, [
+              _c("span", { staticClass: "info-label" }, [_vm._v("Місце:")]),
+              _vm._v(" "),
+              _c("span", { staticClass: "info-value" }, [
+                _vm._v("VOLUME Club"),
+              ]),
+            ]),
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-tech-lines" }, [
+            _c("div", { staticClass: "tech-line line-top" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-right" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-bottom" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-left" }),
+          ]),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "info-card" }, [
+          _c("div", { staticClass: "card-border" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-glow" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-number" }, [_vm._v("#02")]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-header" }, [
+            _c("span", { staticClass: "card-tag" }, [_vm._v("DESC")]),
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-content" }, [
+            _c("p", { staticClass: "description" }, [
+              _vm._v(
+                "\n                                Це дводенний фестиваль для поціновувачів аніме та\n                                косплею, азіатської культури та гік тусовок. Простір, де\n                                можна зустрітись з цікавими людьми, поринути в атмосферу\n                                свята та креативу.\n                            "
+              ),
+            ]),
+            _vm._v(" "),
+            _c("p", { staticClass: "description" }, [
+              _vm._v(
+                "\n                                Пропонуємо разом з нами насолодитися насиченою\n                                програмою нашого фестивалю та гарно провести ці теплі осінні дні.\n                            "
+              ),
+            ]),
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-tech-lines" }, [
+            _c("div", { staticClass: "tech-line line-top" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-right" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-bottom" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-left" }),
+          ]),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "features-card" }, [
+          _c("div", { staticClass: "card-border" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-glow" }),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-number" }, [_vm._v("#03")]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-header" }, [
+            _c("span", { staticClass: "card-tag" }, [_vm._v("FEATURES")]),
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-content" }, [
+            _c("div", { staticClass: "features-grid" }, [
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("🎭")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("Косплей дефіле"),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("🎤")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("Вокальні виступи"),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("💃")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("K-POP кавер денс"),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("🎮")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("Аркадні автомати"),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("📸")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("Фотозони"),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("🛍️")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("Ярмарка"),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("🎵")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("Жива музика"),
+                ]),
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "feature-item" }, [
+                _c("span", { staticClass: "feature-icon" }, [_vm._v("🎁")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "feature-text" }, [
+                  _vm._v("Конкурси та призи"),
+                ]),
+              ]),
+            ]),
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "card-tech-lines" }, [
+            _c("div", { staticClass: "tech-line line-top" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-right" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-bottom" }),
+            _vm._v(" "),
+            _c("div", { staticClass: "tech-line line-left" }),
+          ]),
+        ]),
       ]),
     ])
   },
@@ -40473,6 +42440,340 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=template&id=4607f55a&scoped=true&":
+/*!*****************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=template&id=4607f55a&scoped=true& ***!
+  \*****************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("section", { staticClass: "cta-block", class: _vm.variant }, [
+    _c("div", { staticClass: "cta-bg-pattern" }),
+    _vm._v(" "),
+    _c("div", { staticClass: "container" }, [
+      _c("div", { staticClass: "cta-content" }, [
+        _vm.icon
+          ? _c("div", { staticClass: "cta-icon" }, [
+              _c("i", { class: _vm.icon }),
+            ])
+          : _vm._e(),
+        _vm._v(" "),
+        _c("h2", { staticClass: "cta-title" }, [_vm._v(_vm._s(_vm.title))]),
+        _vm._v(" "),
+        _vm.description
+          ? _c("p", { staticClass: "cta-description" }, [
+              _vm._v(_vm._s(_vm.description)),
+            ])
+          : _vm._e(),
+        _vm._v(" "),
+        _c(
+          "div",
+          { staticClass: "cta-buttons" },
+          [
+            _vm.to
+              ? _c("router-link", { attrs: { to: _vm.to } }, [
+                  _c(
+                    "button",
+                    { staticClass: "cyber-button-small bg-red fg-white" },
+                    [
+                      _vm._v(
+                        "\n                        " +
+                          _vm._s(_vm.buttonText) +
+                          "\n                        "
+                      ),
+                      _c("span", { staticClass: "glitchtext" }, [
+                        _vm._v("Вперед"),
+                      ]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "tag fg-white" }, [
+                        _vm._v("AW"),
+                      ]),
+                    ]
+                  ),
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            _vm.externalLink
+              ? _c(
+                  "a",
+                  { attrs: { href: _vm.externalLink, target: "_blank" } },
+                  [
+                    _c(
+                      "button",
+                      { staticClass: "cyber-button-small bg-blue fg-white" },
+                      [
+                        _vm._v(
+                          "\n                        " +
+                            _vm._s(_vm.buttonText) +
+                            "\n                        "
+                        ),
+                        _c("span", { staticClass: "glitchtext" }, [
+                          _vm._v("Вперед"),
+                        ]),
+                        _vm._v(" "),
+                        _c("span", { staticClass: "tag fg-white" }, [
+                          _vm._v("AW"),
+                        ]),
+                      ]
+                    ),
+                  ]
+                )
+              : _vm._e(),
+          ],
+          1
+        ),
+        _vm._v(" "),
+        _vm._m(0),
+      ]),
+    ]),
+  ])
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "cta-decoration" }, [
+      _c("span", { staticClass: "decoration-line" }),
+      _vm._v(" "),
+      _c("span", { staticClass: "decoration-dot" }),
+      _vm._v(" "),
+      _c("span", { staticClass: "decoration-line" }),
+    ])
+  },
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=template&id=7f2930d8&scoped=true&":
+/*!***************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=template&id=7f2930d8&scoped=true& ***!
+  \***************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("footer", { staticClass: "cyber-footer" }, [
+    _c("div", { staticClass: "container" }, [
+      _c("div", { staticClass: "footer-content" }, [
+        _vm._m(0),
+        _vm._v(" "),
+        _c("div", { staticClass: "footer-section" }, [
+          _c("h3", [_vm._v("Навігація")]),
+          _vm._v(" "),
+          _c("ul", { staticClass: "footer-links" }, [
+            _c(
+              "li",
+              [_c("router-link", { attrs: { to: "/" } }, [_vm._v("Головна")])],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "li",
+              [
+                _c("router-link", { attrs: { to: "/about" } }, [
+                  _vm._v("Інформація"),
+                ]),
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "li",
+              [
+                _c("router-link", { attrs: { to: "/schedule" } }, [
+                  _vm._v("Розклад"),
+                ]),
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "li",
+              [
+                _c("router-link", { attrs: { to: "/news" } }, [
+                  _vm._v("Новини"),
+                ]),
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "li",
+              [
+                _c("router-link", { attrs: { to: "/contacts" } }, [
+                  _vm._v("Контакти"),
+                ]),
+              ],
+              1
+            ),
+          ]),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "footer-section" }, [
+          _c("h3", [_vm._v("Швидкі посилання")]),
+          _vm._v(" "),
+          _c("ul", { staticClass: "footer-links" }, [
+            _c(
+              "li",
+              [
+                _c("router-link", { attrs: { to: "/questionnaire" } }, [
+                  _vm._v("Подати заявку"),
+                ]),
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _vm._m(1),
+            _vm._v(" "),
+            _c(
+              "li",
+              [
+                _c("router-link", { attrs: { to: "/lecture-schedule" } }, [
+                  _vm._v("Графік лекцій"),
+                ]),
+              ],
+              1
+            ),
+          ]),
+        ]),
+        _vm._v(" "),
+        _vm._m(2),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "footer-bottom" }, [
+        _c("div", { staticClass: "footer-scanner cyber-glitch-3" }),
+        _vm._v(" "),
+        _c("p", [
+          _vm._v(
+            "© " + _vm._s(_vm.currentYear) + " ASIAN WAVE. Всі права захищено."
+          ),
+        ]),
+        _vm._v(" "),
+        _c("p", { staticClass: "footer-tech" }, [
+          _vm._v("[SYSTEM: ONLINE] [STATUS: ACTIVE]"),
+        ]),
+      ]),
+    ]),
+  ])
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "footer-section" }, [
+      _c("div", { staticClass: "footer-logo" }, [
+        _c("h1", { staticClass: "cyber-glitch-2" }, [_vm._v("ASIAN WAVE")]),
+        _vm._v(" "),
+        _c("p", [_vm._v("Твій фестиваль!")]),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "footer-description" }, [
+        _c("p", [
+          _vm._v(
+            "Дводенний фестиваль для поціновувачів аніме та косплею, азіатської культури та гік тусовок."
+          ),
+        ]),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("li", [
+      _c(
+        "a",
+        {
+          attrs: {
+            href: "https://ottry.com/events/asian-wave-2025",
+            target: "_blank",
+          },
+        },
+        [_vm._v("Придбати квиток")]
+      ),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "footer-section" }, [
+      _c("h3", [_vm._v("Соціальні мережі")]),
+      _vm._v(" "),
+      _c("div", { staticClass: "social-links" }, [
+        _c(
+          "a",
+          {
+            staticClass: "social-link",
+            attrs: {
+              href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+              target: "_blank",
+            },
+          },
+          [_c("i", { staticClass: "fa-brands fa-instagram" })]
+        ),
+        _vm._v(" "),
+        _c(
+          "a",
+          {
+            staticClass: "social-link",
+            attrs: { href: "#", target: "_blank" },
+          },
+          [_c("i", { staticClass: "fa-brands fa-facebook" })]
+        ),
+        _vm._v(" "),
+        _c(
+          "a",
+          {
+            staticClass: "social-link",
+            attrs: { href: "#", target: "_blank" },
+          },
+          [_c("i", { staticClass: "fa-brands fa-telegram" })]
+        ),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "footer-contact" }, [
+        _c("p", [
+          _c("i", { staticClass: "fa-solid fa-phone" }),
+          _vm._v(" +38 (093) 149-09-96"),
+        ]),
+        _vm._v(" "),
+        _c("p", [
+          _c("i", { staticClass: "fa-solid fa-envelope" }),
+          _vm._v(" info@asianwave.ua"),
+        ]),
+      ]),
+    ])
+  },
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/FormsGroup.vue?vue&type=template&id=12849dcd&":
 /*!*******************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/FormsGroup.vue?vue&type=template&id=12849dcd& ***!
@@ -40497,31 +42798,56 @@ var render = function () {
         _c("div", { staticClass: "content" }, [
           _vm._m(0),
           _vm._v(" "),
-          _c(
-            "div",
-            { staticClass: "group-items" },
-            _vm._l(_vm.forms, function (item, index) {
-              return _c("div", { key: item.id, staticClass: "item" }, [
-                _c("div", { staticClass: "backdrop" }),
-                _vm._v(" "),
-                _c("div", { staticClass: "el-text" }, [
-                  _c("h1", {
-                    domProps: { innerHTML: _vm._s(_vm.formatText(item.title)) },
-                  }),
+          _vm.forms.length === 0
+            ? _c(
+                "div",
+                {
+                  staticClass: "text empty-page",
+                  staticStyle: { "text-align": "left", padding: "25px 0" },
+                },
+                [
+                  _c("h1", { staticClass: "t-t-h" }, [
+                    _vm._v(
+                      "\n                    НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ\n                "
+                    ),
+                  ]),
                   _vm._v(" "),
-                  _c(
-                    "a",
-                    {
-                      staticStyle: { "margin-top": "10px" },
-                      attrs: { href: item.link, target: "_blank" },
-                    },
-                    [_vm._m(1, true)]
-                  ),
-                ]),
-              ])
-            }),
-            0
-          ),
+                  _vm._m(1),
+                ]
+              )
+            : _c(
+                "div",
+                { staticClass: "group-items" },
+                _vm._l(_vm.forms, function (item, index) {
+                  return _c("div", { key: item.id, staticClass: "item" }, [
+                    _c("div", { staticClass: "card-border" }),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "card-glow" }),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "backdrop" }),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "card-tech-lines" }),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "el-text" }, [
+                      _c("h1", {
+                        domProps: {
+                          innerHTML: _vm._s(_vm.formatText(item.title)),
+                        },
+                      }),
+                      _vm._v(" "),
+                      _c(
+                        "a",
+                        {
+                          staticStyle: { "margin-top": "10px" },
+                          attrs: { href: item.link, target: "_blank" },
+                        },
+                        [_vm._m(2, true)]
+                      ),
+                    ]),
+                  ])
+                }),
+                0
+              ),
         ]),
         _vm._v(" "),
         _c("img", {
@@ -40554,6 +42880,26 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
+    return _c("p", [
+      _vm._v("\n                    *Стежте за новинами у нашому "),
+      _c(
+        "a",
+        {
+          attrs: {
+            href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+            target: "_blank",
+          },
+        },
+        [_vm._v("інстаграмі")]
+      ),
+      _vm._v(" чи на "),
+      _c("a", { attrs: { href: "/news" } }, [_vm._v("сайті")]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
     return _c(
       "button",
       { staticClass: "cyber-button-small bg-blue fg-white" },
@@ -40574,10 +42920,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&":
-/*!***************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c& ***!
-  \***************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&scoped=true&":
+/*!***************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&scoped=true& ***!
+  \***************************************************************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -40590,89 +42936,163 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _vm._m(0)
+  return _c("section", { staticClass: "Header pf" }, [
+    _c("div", { staticClass: "header-bg-overlay" }),
+    _vm._v(" "),
+    _c("div", { staticClass: "header-scan-line" }),
+    _vm._v(" "),
+    _c("div", { staticClass: "container" }, [
+      _c("div", { staticClass: "content" }, [
+        _c("div", { staticClass: "tag-list line-accent" }, [
+          _vm._m(0),
+          _vm._v(" "),
+          _c(
+            "ul",
+            { staticClass: "tag-list-animated" },
+            _vm._l(_vm.tags, function (tag, index) {
+              return _c(
+                "li",
+                { key: index, style: { animationDelay: index * 0.1 + "s" } },
+                [
+                  _vm._v(
+                    "\n                        ./" +
+                      _vm._s(tag) +
+                      "\n                    "
+                  ),
+                ]
+              )
+            }),
+            0
+          ),
+        ]),
+        _vm._v(" "),
+        _vm._m(1),
+        _vm._v(" "),
+        _vm._m(2),
+        _vm._v(" "),
+        _c(
+          "div",
+          { staticClass: "buttons line-accent" },
+          [
+            _vm._m(3),
+            _vm._v(" "),
+            _c("router-link", { attrs: { to: "/about" } }, [
+              _c(
+                "button",
+                { staticClass: "cyber-button-big bg-blue fg-white" },
+                [
+                  _vm._v(
+                    "\n                        Дізнатися більше\n                        "
+                  ),
+                  _c("span", { staticClass: "glitchtext" }, [_vm._v("Вперед")]),
+                  _vm._v(" "),
+                  _c("span", { staticClass: "tag fg-white" }, [_vm._v("AW")]),
+                ]
+              ),
+            ]),
+          ],
+          1
+        ),
+      ]),
+      _vm._v(" "),
+      _vm._m(4),
+    ]),
+  ])
 }
 var staticRenderFns = [
   function () {
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("section", { staticClass: "Header pf" }, [
-      _c("div", { staticClass: "container" }, [
-        _c("div", { staticClass: "content" }, [
-          _c("div", { staticClass: "tag-list line-accent" }, [
-            _c("h1", [_c("span", [_vm._v("HDD:/")])]),
-            _vm._v(" "),
-            _c("ul", [
-              _c("li", [_vm._v("./COSPLAY")]),
-              _vm._v(" "),
-              _c("li", [_vm._v("./K-POP")]),
-              _vm._v(" "),
-              _c("li", [_vm._v("./MUSIC")]),
-              _vm._v(" "),
-              _c("li", [_vm._v("./ЯРМАРОК")]),
-              _vm._v(" "),
-              _c("li", [_vm._v("./ФОТОЗОНИ")]),
-              _vm._v(" "),
-              _c("li", [_vm._v("./АРКАДНІ АВТОМАТИ")]),
-              _vm._v(" "),
-              _c("li", [_vm._v("./Лекції та майстер класи")]),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "line-accent text-t" }, [
-            _c("h1", [_vm._v("ASIAN WAVE")]),
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "line-accent text-t" }, [
-            _c("p", [
-              _vm._v(
-                "\n                    cd ./ukraine/kyiv/festival/ASIAN WAVE\n                "
-              ),
-            ]),
-            _vm._v(" "),
-            _c("p", [
-              _vm._v(
-                "\n                    ./ASIAN WAVE: Request success {code:200}\n                "
-              ),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "buttons line-accent" }, [
-            _c(
-              "a",
-              {
-                attrs: {
-                  href: "https://ottry.com/events/asian-wave-2025",
-                  target: "_blank",
-                },
-              },
-              [
-                _c(
-                  "button",
-                  { staticClass: "cyber-button-big bg-red fg-white" },
-                  [
-                    _vm._v(
-                      "\n                        Придбати квиток\n                        "
-                    ),
-                    _c("span", { staticClass: "glitchtext" }, [
-                      _vm._v("Вперед"),
-                    ]),
-                    _vm._v(" "),
-                    _c("span", { staticClass: "tag fg-white" }, [_vm._v("AW")]),
-                  ]
-                ),
-              ]
+    return _c("h1", { staticClass: "header-typing" }, [
+      _c("span", { staticClass: "cursor-blink" }, [_vm._v("HDD:/")]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "line-accent text-t" }, [
+      _c("h1", { staticClass: "header-title cyber-glitch-2" }, [
+        _vm._v("ASIAN WAVE"),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "title-underline" }),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "line-accent text-t command-lines" }, [
+      _c("p", { staticClass: "command-line" }, [
+        _c("span", { staticClass: "prompt" }, [_vm._v("$")]),
+        _vm._v(" cd ./ukraine/kyiv/festival/ASIAN WAVE\n                "),
+      ]),
+      _vm._v(" "),
+      _c("p", { staticClass: "command-line success-line" }, [
+        _c("span", { staticClass: "prompt" }, [_vm._v("✓")]),
+        _vm._v(" ./ASIAN WAVE: Request success "),
+        _c("span", { staticClass: "code-status" }, [_vm._v("{code:200}")]),
+      ]),
+      _vm._v(" "),
+      _c("p", { staticClass: "command-line info-line" }, [
+        _c("span", { staticClass: "prompt" }, [_vm._v(">")]),
+        _vm._v(" System ready. Loading festival data...\n                "),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c(
+      "a",
+      {
+        attrs: {
+          href: "https://ottry.com/events/asian-wave-2025",
+          target: "_blank",
+        },
+      },
+      [
+        _c(
+          "button",
+          { staticClass: "cyber-button-big bg-red fg-white pulse-button" },
+          [
+            _vm._v(
+              "\n                        Придбати квиток\n                        "
             ),
-          ]),
-        ]),
-        _vm._v(" "),
+            _c("span", { staticClass: "glitchtext" }, [_vm._v("Вперед")]),
+            _vm._v(" "),
+            _c("span", { staticClass: "tag fg-white" }, [_vm._v("AW")]),
+          ]
+        ),
+      ]
+    )
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "header-image-wrapper" }, [
+      _c("div", { staticClass: "character-container" }, [
         _c("img", {
+          staticClass: "header-image character-glitch",
           attrs: {
             src: "/storage/source/persone/Picsart_25-03-28_21-57-31-794.png",
-            alt: "",
+            alt: "ASIAN WAVE",
           },
         }),
+        _vm._v(" "),
+        _c("div", { staticClass: "glitch-overlay glitch-overlay-1" }),
+        _vm._v(" "),
+        _c("div", { staticClass: "glitch-overlay glitch-overlay-2" }),
+        _vm._v(" "),
+        _c("div", { staticClass: "glitch-overlay glitch-overlay-3" }),
+        _vm._v(" "),
+        _c("div", { staticClass: "image-scanner" }),
+        _vm._v(" "),
+        _c("div", { staticClass: "character-static" }),
       ]),
     ])
   },
@@ -40699,7 +43119,214 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _vm._m(0)
+  return _c(
+    "section",
+    { staticClass: "Jury pf cyber-razor-top bg-dark fg-white p-3" },
+    [
+      _c("div", { staticClass: "container" }, [
+        _vm.jury.length === 0
+          ? _c("div", { staticClass: "content" }, [_vm._m(0)])
+          : _c("div", { staticClass: "content swiper-container" }, [
+              _vm._m(1),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "swiper-wrapper group-items" },
+                _vm._l(_vm.jury, function (item, index) {
+                  return _c(
+                    "div",
+                    { key: item.id, staticClass: "item swiper-slide" },
+                    [
+                      _c("div", { staticClass: "avatar" }, [
+                        _c("img", {
+                          attrs: {
+                            src:
+                              "/storage/" +
+                              (item.avatar ||
+                                item.photo ||
+                                item.image ||
+                                "source/organizers/default.jpg"),
+                            alt: item.name || "Член журі",
+                            loading: "lazy",
+                          },
+                          on: {
+                            error: _vm.handleImageError,
+                            load: _vm.handleImageLoad,
+                          },
+                        }),
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "author-info" }, [
+                        _c("small", [
+                          _c("b", [_vm._v(_vm._s(item.role || "Член журі"))]),
+                        ]),
+                        _vm._v(" "),
+                        item.name
+                          ? _c("h1", [_vm._v(_vm._s(item.name))])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        item.description
+                          ? _c("div", { staticClass: "about-tt" }, [
+                              _c("p", {
+                                domProps: {
+                                  innerHTML: _vm._s(item.description),
+                                },
+                              }),
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm.hasSocialLinks(item)
+                          ? _c("div", { staticClass: "sl" }, [
+                              _vm.getSocialLink(item, "instagram")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "instagram"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-instagram",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "facebook")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "facebook"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-facebook",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "pinterest")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "pinterest"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-pinterest",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "twitter")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "twitter"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-twitter",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "linkedin")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "linkedin"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-linkedin",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "tiktok")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(item, "tiktok"),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-tiktok",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "youtube")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "youtube"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-youtube",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                            ])
+                          : _vm._e(),
+                      ]),
+                    ]
+                  )
+                }),
+                0
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "swiper-pagination" }),
+            ]),
+      ]),
+    ]
+  )
 }
 var staticRenderFns = [
   function () {
@@ -40707,38 +43334,45 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c(
-      "section",
-      { staticClass: "Jury pf cyber-razor-top bg-dark fg-white p-3" },
+      "div",
+      {
+        staticClass: "text empty-page",
+        staticStyle: { "text-align": "left", padding: "25px 0" },
+      },
       [
-        _c("div", { staticClass: "container" }, [
-          _c("div", { staticClass: "content" }, [
-            _c("div", { staticClass: "text empty-page" }, [
-              _c("h1", { staticClass: "t-t-h" }, [
-                _vm._v(
-                  "\n                    НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ\n                "
-                ),
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v("\n                    *Стежте за новинами у нашому "),
-                _c(
-                  "a",
-                  {
-                    attrs: {
-                      href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
-                      target: "_blank",
-                    },
-                  },
-                  [_vm._v("інстаграмі")]
-                ),
-                _vm._v(" чи на "),
-                _c("a", { attrs: { href: "news" } }, [_vm._v("сайті")]),
-              ]),
-            ]),
-          ]),
+        _c("h1", { staticClass: "t-t-h" }, [
+          _vm._v(
+            "\n                    НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ\n                "
+          ),
+        ]),
+        _vm._v(" "),
+        _c("p", [
+          _vm._v("\n                    *Стежте за новинами у нашому "),
+          _c(
+            "a",
+            {
+              attrs: {
+                href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+                target: "_blank",
+              },
+            },
+            [_vm._v("інстаграмі")]
+          ),
+          _vm._v(" чи на "),
+          _c("a", { attrs: { href: "/news" } }, [_vm._v("сайті")]),
         ]),
       ]
     )
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "text" }, [
+      _c("h1", { staticClass: "t-t-h" }, [
+        _vm._v("\n                    Журі\n                "),
+      ]),
+    ])
   },
 ]
 render._withStripped = true
@@ -40922,56 +43556,201 @@ var render = function () {
     "section",
     { staticClass: "News pf cyber-razor-top fg-white p-3" },
     [
+      _vm._m(0),
+      _vm._v(" "),
       _c("div", { staticClass: "container" }, [
         _c(
           "div",
           { staticClass: "content" },
           [
-            _vm._m(0),
+            _vm._m(1),
             _vm._v(" "),
-            _c(
-              "div",
-              { staticClass: "grid-items" },
-              _vm._l(_vm.news, function (item, index) {
-                return _c(
-                  "div",
-                  {
-                    key: item.id,
-                    staticClass: "item",
-                    class: { "first-item": index === 0 },
-                  },
-                  [
-                    _c("div", { staticClass: "backdrop" }, [
-                      _c("img", {
-                        attrs: { src: "/storage/" + item.banner, alt: "" },
-                      }),
+            _vm.news.length === 0
+              ? _c("div", { staticClass: "empty-state" }, [_vm._m(2)])
+              : [
+                  _c("div", { staticClass: "news-swiper-wrapper" }, [
+                    _c("div", { staticClass: "swiper news-swiper" }, [
+                      _c(
+                        "div",
+                        { staticClass: "swiper-wrapper" },
+                        _vm._l(_vm.news, function (item, index) {
+                          return _c(
+                            "router-link",
+                            {
+                              key: item.id,
+                              staticClass: "swiper-slide news-card",
+                              attrs: { to: "/news/" + item.url },
+                            },
+                            [
+                              _c("div", { staticClass: "card-border" }),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "card-glow" }),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "card-number" }, [
+                                _vm._v(
+                                  "#" +
+                                    _vm._s(String(index + 1).padStart(2, "0"))
+                                ),
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "card-image" }, [
+                                item.banner
+                                  ? _c("img", {
+                                      attrs: {
+                                        src: "/storage/" + item.banner,
+                                        alt: item.name,
+                                        loading: "lazy",
+                                      },
+                                      on: {
+                                        error: function ($event) {
+                                          return _vm.handleImageError(
+                                            $event,
+                                            item
+                                          )
+                                        },
+                                        load: _vm.handleImageLoad,
+                                      },
+                                    })
+                                  : _c(
+                                      "div",
+                                      { staticClass: "banner-placeholder" },
+                                      [
+                                        _c(
+                                          "div",
+                                          {
+                                            staticClass: "placeholder-content",
+                                          },
+                                          [
+                                            _c(
+                                              "span",
+                                              {
+                                                staticClass: "placeholder-icon",
+                                              },
+                                              [_vm._v("📰")]
+                                            ),
+                                            _vm._v(" "),
+                                            _c(
+                                              "span",
+                                              {
+                                                staticClass: "placeholder-text",
+                                              },
+                                              [_vm._v("AW")]
+                                            ),
+                                          ]
+                                        ),
+                                      ]
+                                    ),
+                                _vm._v(" "),
+                                _c("div", { staticClass: "image-overlay" }),
+                                _vm._v(" "),
+                                _c("div", { staticClass: "image-scan-effect" }),
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "card-content" }, [
+                                _c("div", { staticClass: "card-header" }, [
+                                  _c("span", { staticClass: "card-tag" }, [
+                                    _vm._v("NEWS"),
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { staticClass: "card-date" }, [
+                                    _vm._v(
+                                      _vm._s(_vm.formatDate(item.created_at))
+                                    ),
+                                  ]),
+                                ]),
+                                _vm._v(" "),
+                                _c("h2", { staticClass: "card-title" }, [
+                                  _vm._v(_vm._s(item.name)),
+                                ]),
+                                _vm._v(" "),
+                                item.description
+                                  ? _c(
+                                      "p",
+                                      { staticClass: "card-description" },
+                                      [_vm._v(_vm._s(item.description))]
+                                    )
+                                  : _vm._e(),
+                                _vm._v(" "),
+                                _c("div", { staticClass: "card-footer" }, [
+                                  _c("span", { staticClass: "read-more" }, [
+                                    _vm._v(
+                                      "\n                                            ЧИТАТИ\n                                            "
+                                    ),
+                                    _c("span", { staticClass: "arrow" }, [
+                                      _vm._v("→"),
+                                    ]),
+                                  ]),
+                                ]),
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "card-tech-lines" }, [
+                                _c("div", {
+                                  staticClass: "tech-line line-top",
+                                }),
+                                _vm._v(" "),
+                                _c("div", {
+                                  staticClass: "tech-line line-right",
+                                }),
+                                _vm._v(" "),
+                                _c("div", {
+                                  staticClass: "tech-line line-bottom",
+                                }),
+                                _vm._v(" "),
+                                _c("div", {
+                                  staticClass: "tech-line line-left",
+                                }),
+                              ]),
+                            ]
+                          )
+                        }),
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "swiper-pagination" }),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "swiper-button-prev" }),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "swiper-button-next" }),
                     ]),
-                    _vm._v(" "),
-                    _c("div", { staticClass: "text-content" }, [
-                      _c("h1", [_vm._v(_vm._s(item.name))]),
-                    ]),
-                  ]
-                )
-              }),
-              0
-            ),
-            _vm._v(" "),
-            _c("router-link", { attrs: { to: "/news" } }, [
-              _c(
-                "button",
-                { staticClass: "cyber-button-small bg-red fg-white" },
-                [
-                  _vm._v(
-                    "\n                    Більше новин\n                    "
-                  ),
-                  _c("span", { staticClass: "glitchtext" }, [_vm._v("Вперед")]),
+                  ]),
                   _vm._v(" "),
-                  _c("span", { staticClass: "tag fg-white" }, [_vm._v("AW")]),
-                ]
-              ),
-            ]),
+                  _c(
+                    "div",
+                    { staticClass: "section-footer" },
+                    [
+                      _c(
+                        "router-link",
+                        {
+                          staticClass: "more-news-link",
+                          attrs: { to: "/news" },
+                        },
+                        [
+                          _c(
+                            "button",
+                            {
+                              staticClass: "cyber-button-small bg-red fg-white",
+                            },
+                            [
+                              _vm._v(
+                                "\n                            ВСІ НОВИНИ\n                            "
+                              ),
+                              _c("span", { staticClass: "glitchtext" }, [
+                                _vm._v("LOAD"),
+                              ]),
+                              _vm._v(" "),
+                              _c("span", { staticClass: "tag fg-white" }, [
+                                _vm._v("→"),
+                              ]),
+                            ]
+                          ),
+                        ]
+                      ),
+                    ],
+                    1
+                  ),
+                ],
           ],
-          1
+          2
         ),
       ]),
     ]
@@ -40982,7 +43761,69 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "text" }, [_c("h1", [_vm._v("Новини")])])
+    return _c("div", { staticClass: "news-bg-effects" }, [
+      _c("div", { staticClass: "news-grid-overlay" }),
+      _vm._v(" "),
+      _c("div", { staticClass: "news-scan-line" }),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "section-header" }, [
+      _c("div", { staticClass: "terminal-header" }, [
+        _c("span", { staticClass: "prompt-symbol" }, [_vm._v("$")]),
+        _vm._v(" "),
+        _c("span", { staticClass: "terminal-text" }, [
+          _vm._v("./news --load --latest"),
+        ]),
+        _vm._v(" "),
+        _c("span", { staticClass: "cursor-blink" }, [_vm._v("_")]),
+      ]),
+      _vm._v(" "),
+      _c("h1", { staticClass: "section-title" }, [
+        _c("span", { staticClass: "title-accent" }, [_vm._v("[")]),
+        _vm._v("\n                    НОВИНИ\n                    "),
+        _c("span", { staticClass: "title-accent" }, [_vm._v("]")]),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "title-underline" }),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "empty-terminal" }, [
+      _c("div", { staticClass: "terminal-line" }, [
+        _c("span", { staticClass: "prompt" }, [_vm._v("$")]),
+        _vm._v(" "),
+        _c("span", { staticClass: "error-text" }, [
+          _vm._v("ERROR: News data not found"),
+        ]),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "terminal-line" }, [
+        _c("span", { staticClass: "prompt" }, [_vm._v(">")]),
+        _vm._v(" "),
+        _c("span", { staticClass: "info-text" }, [
+          _vm._v("Стежте за новинами у нашому \n                            "),
+          _c(
+            "a",
+            {
+              attrs: {
+                href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+                target: "_blank",
+              },
+            },
+            [_vm._v("інстаграмі")]
+          ),
+          _vm._v(" \n                            чи на "),
+          _c("a", { attrs: { href: "/news" } }, [_vm._v("сайті")]),
+        ]),
+      ]),
+    ])
   },
 ]
 render._withStripped = true
@@ -41007,7 +43848,214 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _vm._m(0)
+  return _c(
+    "section",
+    { staticClass: "Organizers pf cyber-razor-top bg-dark fg-white p-3" },
+    [
+      _c("div", { staticClass: "container" }, [
+        _vm.organizers.length === 0
+          ? _c("div", { staticClass: "content" }, [_vm._m(0)])
+          : _c("div", { staticClass: "content swiper-container" }, [
+              _vm._m(1),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "swiper-wrapper group-items" },
+                _vm._l(_vm.organizers, function (item, index) {
+                  return _c(
+                    "div",
+                    { key: item.id, staticClass: "item swiper-slide" },
+                    [
+                      _c("div", { staticClass: "avatar" }, [
+                        _c("img", {
+                          attrs: {
+                            src:
+                              "/storage/" +
+                              (item.avatar ||
+                                item.photo ||
+                                item.image ||
+                                "source/organizers/default.jpg"),
+                            alt: item.name || "Організатор",
+                            loading: "lazy",
+                          },
+                          on: {
+                            error: _vm.handleImageError,
+                            load: _vm.handleImageLoad,
+                          },
+                        }),
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "author-info" }, [
+                        _c("small", [
+                          _c("b", [_vm._v(_vm._s(item.role || "Організатор"))]),
+                        ]),
+                        _vm._v(" "),
+                        item.name
+                          ? _c("h1", [_vm._v(_vm._s(item.name))])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        item.description
+                          ? _c("div", { staticClass: "about-tt" }, [
+                              _c("p", {
+                                domProps: {
+                                  innerHTML: _vm._s(item.description),
+                                },
+                              }),
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm.hasSocialLinks(item)
+                          ? _c("div", { staticClass: "sl" }, [
+                              _vm.getSocialLink(item, "instagram")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "instagram"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-instagram",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "facebook")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "facebook"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-facebook",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "pinterest")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "pinterest"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-pinterest",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "twitter")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "twitter"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-twitter",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "linkedin")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "linkedin"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-linkedin",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "tiktok")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(item, "tiktok"),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-tiktok",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.getSocialLink(item, "youtube")
+                                ? _c(
+                                    "a",
+                                    {
+                                      attrs: {
+                                        href: _vm.getSocialLink(
+                                          item,
+                                          "youtube"
+                                        ),
+                                        target: "_blank",
+                                      },
+                                    },
+                                    [
+                                      _c("i", {
+                                        staticClass: "fa-brands fa-youtube",
+                                      }),
+                                    ]
+                                  )
+                                : _vm._e(),
+                            ])
+                          : _vm._e(),
+                      ]),
+                    ]
+                  )
+                }),
+                0
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "swiper-pagination" }),
+            ]),
+      ]),
+    ]
+  )
 }
 var staticRenderFns = [
   function () {
@@ -41015,244 +44063,45 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c(
-      "section",
-      { staticClass: "Organizers pf cyber-razor-top bg-dark fg-white p-3" },
+      "div",
+      {
+        staticClass: "text empty-page",
+        staticStyle: { "text-align": "left", padding: "25px 0" },
+      },
       [
-        _c("div", { staticClass: "container" }, [
-          _c("div", { staticClass: "content swiper-container" }, [
-            _c("div", { staticClass: "text" }, [
-              _c("h1", { staticClass: "t-t-h" }, [
-                _vm._v("\n                    Організатори\n                "),
-              ]),
-            ]),
-            _vm._v(" "),
-            _c("div", { staticClass: "swiper-wrapper group-items" }, [
-              _c("div", { staticClass: "item swiper-slide" }, [
-                _c("div", { staticClass: "avatar" }, [
-                  _c("img", {
-                    attrs: {
-                      src: "/storage/source/organizers/photo_2023-11-15_21-05-56.jpg",
-                      alt: "",
-                    },
-                  }),
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "author-info" }, [
-                  _c("small", [_c("b", [_vm._v("Організатор")])]),
-                  _vm._v(" "),
-                  _c("h1", [_vm._v("Nadia Moon")]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "about-tt" }, [
-                    _c("p", [
-                      _vm._v(
-                        "\n                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Omnis deserunt saepe eos\n                                dolor\n                                ipsam, ducimus voluptas, corrupti nisi, temporibus dolorum necessitatibus hic\n                                molestias\n                                autem vero incidunt. Laboriosam sapiente error unde.\n                            "
-                      ),
-                    ]),
-                  ]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "sl" }, [
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-instagram" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-facebook" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-pinterest" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-twitter" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-linkedin" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-tiktok" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-youtube" }),
-                    ]),
-                  ]),
-                ]),
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "item swiper-slide" }, [
-                _c("div", { staticClass: "avatar" }, [
-                  _c("img", {
-                    attrs: {
-                      src: "/storage/source/organizers/photo_2023-11-15_21-05-56.jpg",
-                      alt: "",
-                    },
-                  }),
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "author-info" }, [
-                  _c("small", [_c("b", [_vm._v("Організатор")])]),
-                  _vm._v(" "),
-                  _c("h1", [_vm._v("Nadia Moon")]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "about-tt" }, [
-                    _c("p", [
-                      _vm._v(
-                        "\n                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Omnis deserunt saepe eos\n                                dolor\n                                ipsam, ducimus voluptas, corrupti nisi, temporibus dolorum necessitatibus hic\n                                molestias\n                                autem vero incidunt. Laboriosam sapiente error unde.\n                            "
-                      ),
-                    ]),
-                  ]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "sl" }, [
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-instagram" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-facebook" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-pinterest" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-twitter" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-linkedin" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-tiktok" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-youtube" }),
-                    ]),
-                  ]),
-                ]),
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "item swiper-slide" }, [
-                _c("div", { staticClass: "avatar" }, [
-                  _c("img", {
-                    attrs: {
-                      src: "/storage/source/organizers/photo_2023-11-15_21-05-56.jpg",
-                      alt: "",
-                    },
-                  }),
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "author-info" }, [
-                  _c("small", [_c("b", [_vm._v("Організатор")])]),
-                  _vm._v(" "),
-                  _c("h1", [_vm._v("Nadia Moon")]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "about-tt" }, [
-                    _c("p", [
-                      _vm._v(
-                        "\n                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Omnis deserunt saepe eos\n                                dolor\n                                ipsam, ducimus voluptas, corrupti nisi, temporibus dolorum necessitatibus hic\n                                molestias\n                                autem vero incidunt. Laboriosam sapiente error unde.\n                            "
-                      ),
-                    ]),
-                  ]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "sl" }, [
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-instagram" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-facebook" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-pinterest" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-twitter" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-linkedin" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-tiktok" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-youtube" }),
-                    ]),
-                  ]),
-                ]),
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "item swiper-slide" }, [
-                _c("div", { staticClass: "avatar" }, [
-                  _c("img", {
-                    attrs: {
-                      src: "/storage/source/organizers/photo_2023-11-15_21-05-56.jpg",
-                      alt: "",
-                    },
-                  }),
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "author-info" }, [
-                  _c("small", [_c("b", [_vm._v("Організатор")])]),
-                  _vm._v(" "),
-                  _c("h1", [_vm._v("Nadia Moon")]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "about-tt" }, [
-                    _c("p", [
-                      _vm._v(
-                        "\n                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Omnis deserunt saepe eos\n                                dolor\n                                ipsam, ducimus voluptas, corrupti nisi, temporibus dolorum necessitatibus hic\n                                molestias\n                                autem vero incidunt. Laboriosam sapiente error unde.\n                            "
-                      ),
-                    ]),
-                  ]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "sl" }, [
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-instagram" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-facebook" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-pinterest" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-twitter" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-linkedin" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-tiktok" }),
-                    ]),
-                    _vm._v(" "),
-                    _c("a", { attrs: { href: "#" } }, [
-                      _c("i", { staticClass: "fa-brands fa-youtube" }),
-                    ]),
-                  ]),
-                ]),
-              ]),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "swiper-pagination" }),
+        _c("h1", { staticClass: "t-t-h" }, [
+          _vm._v(
+            "\n                    НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ\n                "
+          ),
+        ]),
+        _vm._v(" "),
+        _c("p", [
+          _vm._v("\n                    *Стежте за новинами у нашому "),
+          _c(
+            "a",
+            {
+              attrs: {
+                href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+                target: "_blank",
+              },
+            },
+            [_vm._v("інстаграмі")]
+          ),
+          _vm._v(" чи на "),
+          _c("a", { attrs: { href: "/news" } }, [_vm._v("сайті")]),
         ]),
       ]
     )
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "text" }, [
+      _c("h1", { staticClass: "t-t-h" }, [
+        _vm._v("\n                    Організатори\n                "),
+      ]),
+    ])
   },
 ]
 render._withStripped = true
@@ -41277,95 +44126,104 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _vm._m(0)
+  return _c(
+    "section",
+    { staticClass: "Partners pf cyber-razor-top bg-dark fg-white p-3" },
+    [
+      _c("div", { staticClass: "container" }, [
+        _c("div", { staticClass: "content" }, [
+          _vm._m(0),
+          _vm._v(" "),
+          _vm.partners.length === 0
+            ? _c(
+                "div",
+                {
+                  staticClass: "text empty-page",
+                  staticStyle: { "text-align": "left", padding: "25px 0" },
+                },
+                [
+                  _c("h1", { staticClass: "t-t-h" }, [
+                    _vm._v(
+                      "\n                    НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ\n                "
+                    ),
+                  ]),
+                  _vm._v(" "),
+                  _vm._m(1),
+                ]
+              )
+            : _c(
+                "div",
+                { staticClass: "elements" },
+                _vm._l(_vm.partners, function (item, index) {
+                  return _c("div", { key: item.id, staticClass: "element" }, [
+                    _c("img", {
+                      attrs: {
+                        src:
+                          "/storage/" +
+                          (item.banner ||
+                            item.logo ||
+                            "source/partners/default.png"),
+                        alt: item.name,
+                        loading: "lazy",
+                      },
+                      on: {
+                        error: _vm.handleImageError,
+                        load: _vm.handleImageLoad,
+                      },
+                    }),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "tt" }, [
+                      item.name
+                        ? _c("h1", [_vm._v(_vm._s(item.name))])
+                        : _vm._e(),
+                      _vm._v(" "),
+                      item.description
+                        ? _c("p", {
+                            domProps: { innerHTML: _vm._s(item.description) },
+                          })
+                        : _vm._e(),
+                    ]),
+                  ])
+                }),
+                0
+              ),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "swiper-pagination" }),
+      ]),
+    ]
+  )
 }
 var staticRenderFns = [
   function () {
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c(
-      "section",
-      { staticClass: "Partners pf cyber-razor-top bg-dark fg-white p-3" },
-      [
-        _c("div", { staticClass: "container" }, [
-          _c("div", { staticClass: "content" }, [
-            _c("div", { staticClass: "text" }, [
-              _c("h1", { staticClass: "t-t-h" }, [
-                _vm._v("\n                    Наші партнери\n                "),
-              ]),
-            ]),
-            _vm._v(" "),
-            _c("div", { staticClass: "elements" }, [
-              _c("div", { staticClass: "element" }, [
-                _c("img", {
-                  attrs: {
-                    src: "/storage/source/partners/LOGO-5.png",
-                    alt: "",
-                  },
-                }),
-                _vm._v(" "),
-                _c("div", { staticClass: "tt" }, [
-                  _c("h1", [
-                    _vm._v(
-                      "\n                            MEOWMATRIX\n                        "
-                    ),
-                  ]),
-                  _vm._v(" "),
-                  _c("p", [
-                    _vm._v(
-                      "\n                            IT-АГЕНЦІЯ\n                        "
-                    ),
-                  ]),
-                ]),
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "element" }, [
-                _c("img", {
-                  attrs: { src: "/storage/source/partners/lg1.png", alt: "" },
-                }),
-                _vm._v(" "),
-                _c("div", { staticClass: "tt" }, [
-                  _c("h1", [
-                    _vm._v(
-                      "\n                            Айдол Юнікорн\n                        "
-                    ),
-                  ]),
-                  _vm._v(" "),
-                  _c("p", [
-                    _vm._v(
-                      "\n                            ХТОСЬ\n                        "
-                    ),
-                  ]),
-                ]),
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "element" }, [
-                _c("img", {
-                  attrs: { src: "/storage/source/partners/lg2.png", alt: "" },
-                }),
-                _vm._v(" "),
-                _c("div", { staticClass: "tt" }, [
-                  _c("h1", [
-                    _vm._v(
-                      "\n                            Nice Guys\n                        "
-                    ),
-                  ]),
-                  _vm._v(" "),
-                  _c("p", [
-                    _vm._v(
-                      "\n                            ХТОСЬ\n                        "
-                    ),
-                  ]),
-                ]),
-              ]),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "swiper-pagination" }),
-        ]),
-      ]
-    )
+    return _c("div", { staticClass: "text" }, [
+      _c("h1", { staticClass: "t-t-h" }, [
+        _vm._v("\n                    Наші партнери\n                "),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("p", [
+      _vm._v("\n                    *Стежте за новинами у нашому "),
+      _c(
+        "a",
+        {
+          attrs: {
+            href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+            target: "_blank",
+          },
+        },
+        [_vm._v("інстаграмі")]
+      ),
+      _vm._v(" чи на "),
+      _c("a", { attrs: { href: "/news" } }, [_vm._v("сайті")]),
+    ])
   },
 ]
 render._withStripped = true
@@ -41609,93 +44467,128 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _vm._m(0)
+  return _c(
+    "section",
+    { staticClass: "Shops pf cyber-razor-top bg-dark fg-white p-3" },
+    [
+      _c("div", { staticClass: "container" }, [
+        _c("div", { staticClass: "content" }, [
+          _vm._m(0),
+          _vm._v(" "),
+          _vm.shops.length === 0
+            ? _c(
+                "div",
+                {
+                  staticClass: "text empty-page",
+                  staticStyle: { "text-align": "left", padding: "25px 0" },
+                },
+                [
+                  _c("h1", { staticClass: "t-t-h" }, [
+                    _vm._v(
+                      "\n                    НАЖАЛЬ ІНФОРМАЦІЯ ПОКИ ВІДСУТНЯ\n                "
+                    ),
+                  ]),
+                  _vm._v(" "),
+                  _vm._m(1),
+                ]
+              )
+            : _c(
+                "div",
+                { staticClass: "elements" },
+                _vm._l(_vm.shops, function (item, index) {
+                  return _c("div", { key: item.id, staticClass: "element" }, [
+                    _c("img", {
+                      attrs: {
+                        src:
+                          "/storage/" +
+                          (item.banner || "source/partners/default.png"),
+                        alt: item.name,
+                        loading: "lazy",
+                      },
+                      on: {
+                        error: _vm.handleImageError,
+                        load: _vm.handleImageLoad,
+                      },
+                    }),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "tt" }, [
+                      item.name
+                        ? _c("h1", [_vm._v(_vm._s(item.name))])
+                        : _vm._e(),
+                      _vm._v(" "),
+                      item.description
+                        ? _c("p", {
+                            domProps: { innerHTML: _vm._s(item.description) },
+                          })
+                        : _vm._e(),
+                      _vm._v(" "),
+                      item.link
+                        ? _c(
+                            "a",
+                            {
+                              staticStyle: { "margin-top": "10px" },
+                              attrs: { href: item.link, target: "_blank" },
+                            },
+                            [_vm._m(2, true)]
+                          )
+                        : _vm._e(),
+                    ]),
+                  ])
+                }),
+                0
+              ),
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "swiper-pagination" }),
+      ]),
+    ]
+  )
 }
 var staticRenderFns = [
   function () {
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "text" }, [
+      _c("h1", { staticClass: "t-t-h" }, [
+        _vm._v("\n                    Магазини\n                "),
+      ]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("p", [
+      _vm._v("\n                    *Стежте за новинами у нашому "),
+      _c(
+        "a",
+        {
+          attrs: {
+            href: "https://www.instagram.com/nice_guys_party_kyiv?igsh=OXd4N2l1aTBsNWRt",
+            target: "_blank",
+          },
+        },
+        [_vm._v("інстаграмі")]
+      ),
+      _vm._v(" чи на "),
+      _c("a", { attrs: { href: "/news" } }, [_vm._v("сайті")]),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
     return _c(
-      "section",
-      { staticClass: "Shops pf cyber-razor-top bg-dark fg-white p-3" },
+      "button",
+      { staticClass: "cyber-button-small bg-blue fg-white" },
       [
-        _c("div", { staticClass: "container" }, [
-          _c("div", { staticClass: "content" }, [
-            _c("div", { staticClass: "text" }, [
-              _c("h1", { staticClass: "t-t-h" }, [
-                _vm._v("\n                    Магазини\n                "),
-              ]),
-            ]),
-            _vm._v(" "),
-            _c("div", { staticClass: "elements" }, [
-              _c("div", { staticClass: "element" }, [
-                _c("img", {
-                  attrs: {
-                    src: "/storage/source/partners/LOGO-5.png",
-                    alt: "",
-                  },
-                }),
-                _vm._v(" "),
-                _c("div", { staticClass: "tt" }, [
-                  _c("h1", [
-                    _vm._v(
-                      "\n                            MEOWMATRIX\n                        "
-                    ),
-                  ]),
-                  _vm._v(" "),
-                  _c("p", [
-                    _vm._v(
-                      "\n                            IT-АГЕНЦІЯ\n                        "
-                    ),
-                  ]),
-                ]),
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "element" }, [
-                _c("img", {
-                  attrs: { src: "/storage/source/partners/lg1.png", alt: "" },
-                }),
-                _vm._v(" "),
-                _c("div", { staticClass: "tt" }, [
-                  _c("h1", [
-                    _vm._v(
-                      "\n                            Айдол Юнікорн\n                        "
-                    ),
-                  ]),
-                  _vm._v(" "),
-                  _c("p", [
-                    _vm._v(
-                      "\n                            ХТОСЬ\n                        "
-                    ),
-                  ]),
-                ]),
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "element" }, [
-                _c("img", {
-                  attrs: { src: "/storage/source/partners/lg2.png", alt: "" },
-                }),
-                _vm._v(" "),
-                _c("div", { staticClass: "tt" }, [
-                  _c("h1", [
-                    _vm._v(
-                      "\n                            Nice Guys\n                        "
-                    ),
-                  ]),
-                  _vm._v(" "),
-                  _c("p", [
-                    _vm._v(
-                      "\n                            ХТОСЬ\n                        "
-                    ),
-                  ]),
-                ]),
-              ]),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "swiper-pagination" }),
-        ]),
+        _vm._v(
+          "\n                                Перейти\n                                "
+        ),
+        _c("span", { staticClass: "glitchtext" }, [_vm._v("Вперед")]),
+        _vm._v(" "),
+        _c("span", { staticClass: "tag fg-white" }, [_vm._v("AW")]),
       ]
     )
   },
@@ -56983,10 +59876,67 @@ Vue.component('contacts-section', (__webpack_require__(/*! ./components/Contacts
 Vue.component('news-section', (__webpack_require__(/*! ./components/News.vue */ "./resources/js/components/News.vue")["default"]));
 Vue.component('questionnaire-section', (__webpack_require__(/*! ./components/FeedForm.vue */ "./resources/js/components/FeedForm.vue")["default"]));
 Vue.component('lectureschedule-section', (__webpack_require__(/*! ./components/LectureSchedule.vue */ "./resources/js/components/LectureSchedule.vue")["default"]));
-Vue.prototype.$appData = window.__APP_DATA__ || {};
+Vue.component('footer-section', (__webpack_require__(/*! ./components/elements/Footer.vue */ "./resources/js/components/elements/Footer.vue")["default"]));
+Vue.component('preloader-section', (__webpack_require__(/*! ./components/Preloader.vue */ "./resources/js/components/Preloader.vue")["default"]));
+
+// Делаем глобальные данные реактивными
+Vue.prototype.$appData = Vue.observable(window.__APP_DATA__ || {});
+
+// Глобальная директива для lazy loading изображений (fallback для старых браузеров)
+Vue.directive('lazy', {
+  inserted: function inserted(el) {
+    // Проверяем поддержку IntersectionObserver
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var img = entry.target;
+            if (img.dataset.src) {
+              img.src = img.dataset.src;
+              img.removeAttribute('data-src');
+              observer.unobserve(img);
+            }
+          }
+        });
+      }, {
+        rootMargin: '50px'
+      });
+      observer.observe(el);
+    } else {
+      // Fallback для старых браузеров - загружаем сразу
+      var img = el;
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      }
+    }
+  }
+});
 var app = new Vue({
   el: '#app',
-  router: _router__WEBPACK_IMPORTED_MODULE_0__["default"]
+  router: _router__WEBPACK_IMPORTED_MODULE_0__["default"],
+  data: {
+    showPreloader: true
+  },
+  created: function created() {
+    // Блокируем скролл при показе прелоадера
+    document.body.style.overflow = 'hidden';
+  },
+  mounted: function mounted() {
+    var _this = this;
+    // Прелоадер скроется автоматически через компонент или через максимум 6 секунд
+    setTimeout(function () {
+      if (_this.showPreloader) {
+        _this.hidePreloader();
+      }
+    }, 6000);
+  },
+  methods: {
+    hidePreloader: function hidePreloader() {
+      this.showPreloader = false;
+      document.body.style.overflow = '';
+    }
+  }
 });
 
 /***/ }),
@@ -57344,23 +60294,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _Home_vue_vue_type_template_id_f2b6376c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Home.vue?vue&type=template&id=f2b6376c& */ "./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&");
+/* harmony import */ var _Home_vue_vue_type_template_id_f2b6376c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Home.vue?vue&type=template&id=f2b6376c&scoped=true& */ "./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&scoped=true&");
 /* harmony import */ var _Home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Home.vue?vue&type=script&lang=js& */ "./resources/js/components/Home.vue?vue&type=script&lang=js&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* harmony import */ var _Home_vue_vue_type_style_index_0_id_f2b6376c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css& */ "./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
+;
 
 
 /* normalize component */
-;
-var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _Home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Home_vue_vue_type_template_id_f2b6376c___WEBPACK_IMPORTED_MODULE_0__.render,
-  _Home_vue_vue_type_template_id_f2b6376c___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  _Home_vue_vue_type_template_id_f2b6376c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _Home_vue_vue_type_template_id_f2b6376c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
   false,
   null,
-  null,
+  "f2b6376c",
   null
   
 )
@@ -57388,19 +60340,32 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&":
-/*!*************************************************************************!*\
-  !*** ./resources/js/components/Home.vue?vue&type=template&id=f2b6376c& ***!
-  \*************************************************************************/
+/***/ "./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css&":
+/*!***************************************************************************************************!*\
+  !*** ./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css& ***!
+  \***************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_style_index_0_id_f2b6376c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=style&index=0&id=f2b6376c&scoped=true&lang=css&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&scoped=true&":
+/*!*************************************************************************************!*\
+  !*** ./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&scoped=true& ***!
+  \*************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_template_id_f2b6376c___WEBPACK_IMPORTED_MODULE_0__.render),
-/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_template_id_f2b6376c___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_template_id_f2b6376c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_template_id_f2b6376c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_template_id_f2b6376c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Home.vue?vue&type=template&id=f2b6376c& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&");
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Home_vue_vue_type_template_id_f2b6376c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Home.vue?vue&type=template&id=f2b6376c&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Home.vue?vue&type=template&id=f2b6376c&scoped=true&");
 
 
 /***/ }),
@@ -57708,6 +60673,93 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/Preloader.vue":
+/*!***********************************************!*\
+  !*** ./resources/js/components/Preloader.vue ***!
+  \***********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Preloader_vue_vue_type_template_id_77d6c8ca_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true& */ "./resources/js/components/Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true&");
+/* harmony import */ var _Preloader_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Preloader.vue?vue&type=script&lang=js& */ "./resources/js/components/Preloader.vue?vue&type=script&lang=js&");
+/* harmony import */ var _Preloader_vue_vue_type_style_index_0_id_77d6c8ca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css& */ "./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Preloader_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Preloader_vue_vue_type_template_id_77d6c8ca_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _Preloader_vue_vue_type_template_id_77d6c8ca_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "77d6c8ca",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/Preloader.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/Preloader.vue?vue&type=script&lang=js&":
+/*!************************************************************************!*\
+  !*** ./resources/js/components/Preloader.vue?vue&type=script&lang=js& ***!
+  \************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Preloader.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css&":
+/*!********************************************************************************************************!*\
+  !*** ./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css& ***!
+  \********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_style_index_0_id_77d6c8ca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=style&index=0&id=77d6c8ca&scoped=true&lang=css&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true&":
+/*!******************************************************************************************!*\
+  !*** ./resources/js/components/Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true& ***!
+  \******************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_template_id_77d6c8ca_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_template_id_77d6c8ca_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Preloader_vue_vue_type_template_id_77d6c8ca_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Preloader.vue?vue&type=template&id=77d6c8ca&scoped=true&");
+
+
+/***/ }),
+
 /***/ "./resources/js/components/Schedule.vue":
 /*!**********************************************!*\
   !*** ./resources/js/components/Schedule.vue ***!
@@ -57852,6 +60904,180 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/elements/CTABlock.vue":
+/*!*******************************************************!*\
+  !*** ./resources/js/components/elements/CTABlock.vue ***!
+  \*******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _CTABlock_vue_vue_type_template_id_4607f55a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CTABlock.vue?vue&type=template&id=4607f55a&scoped=true& */ "./resources/js/components/elements/CTABlock.vue?vue&type=template&id=4607f55a&scoped=true&");
+/* harmony import */ var _CTABlock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CTABlock.vue?vue&type=script&lang=js& */ "./resources/js/components/elements/CTABlock.vue?vue&type=script&lang=js&");
+/* harmony import */ var _CTABlock_vue_vue_type_style_index_0_id_4607f55a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css& */ "./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _CTABlock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _CTABlock_vue_vue_type_template_id_4607f55a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _CTABlock_vue_vue_type_template_id_4607f55a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "4607f55a",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/elements/CTABlock.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/CTABlock.vue?vue&type=script&lang=js&":
+/*!********************************************************************************!*\
+  !*** ./resources/js/components/elements/CTABlock.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CTABlock.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css&":
+/*!****************************************************************************************************************!*\
+  !*** ./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css& ***!
+  \****************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_style_index_0_id_4607f55a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=style&index=0&id=4607f55a&scoped=true&lang=css&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/CTABlock.vue?vue&type=template&id=4607f55a&scoped=true&":
+/*!**************************************************************************************************!*\
+  !*** ./resources/js/components/elements/CTABlock.vue?vue&type=template&id=4607f55a&scoped=true& ***!
+  \**************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_template_id_4607f55a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_template_id_4607f55a_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CTABlock_vue_vue_type_template_id_4607f55a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./CTABlock.vue?vue&type=template&id=4607f55a&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/CTABlock.vue?vue&type=template&id=4607f55a&scoped=true&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/Footer.vue":
+/*!*****************************************************!*\
+  !*** ./resources/js/components/elements/Footer.vue ***!
+  \*****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Footer_vue_vue_type_template_id_7f2930d8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Footer.vue?vue&type=template&id=7f2930d8&scoped=true& */ "./resources/js/components/elements/Footer.vue?vue&type=template&id=7f2930d8&scoped=true&");
+/* harmony import */ var _Footer_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Footer.vue?vue&type=script&lang=js& */ "./resources/js/components/elements/Footer.vue?vue&type=script&lang=js&");
+/* harmony import */ var _Footer_vue_vue_type_style_index_0_id_7f2930d8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css& */ "./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Footer_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Footer_vue_vue_type_template_id_7f2930d8_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _Footer_vue_vue_type_template_id_7f2930d8_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "7f2930d8",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/elements/Footer.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/Footer.vue?vue&type=script&lang=js&":
+/*!******************************************************************************!*\
+  !*** ./resources/js/components/elements/Footer.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Footer.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css&":
+/*!**************************************************************************************************************!*\
+  !*** ./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css& ***!
+  \**************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_style_index_0_id_7f2930d8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=style&index=0&id=7f2930d8&scoped=true&lang=css&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/Footer.vue?vue&type=template&id=7f2930d8&scoped=true&":
+/*!************************************************************************************************!*\
+  !*** ./resources/js/components/elements/Footer.vue?vue&type=template&id=7f2930d8&scoped=true& ***!
+  \************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_template_id_7f2930d8_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_template_id_7f2930d8_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Footer_vue_vue_type_template_id_7f2930d8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Footer.vue?vue&type=template&id=7f2930d8&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Footer.vue?vue&type=template&id=7f2930d8&scoped=true&");
+
+
+/***/ }),
+
 /***/ "./resources/js/components/elements/FormsGroup.vue":
 /*!*********************************************************!*\
   !*** ./resources/js/components/elements/FormsGroup.vue ***!
@@ -57935,23 +61161,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _Header_vue_vue_type_template_id_bf48d66c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Header.vue?vue&type=template&id=bf48d66c& */ "./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&");
+/* harmony import */ var _Header_vue_vue_type_template_id_bf48d66c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Header.vue?vue&type=template&id=bf48d66c&scoped=true& */ "./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&scoped=true&");
 /* harmony import */ var _Header_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Header.vue?vue&type=script&lang=js& */ "./resources/js/components/elements/Header.vue?vue&type=script&lang=js&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* harmony import */ var _Header_vue_vue_type_style_index_0_id_bf48d66c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css& */ "./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
+;
 
 
 /* normalize component */
-;
-var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _Header_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Header_vue_vue_type_template_id_bf48d66c___WEBPACK_IMPORTED_MODULE_0__.render,
-  _Header_vue_vue_type_template_id_bf48d66c___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  _Header_vue_vue_type_template_id_bf48d66c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _Header_vue_vue_type_template_id_bf48d66c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
   false,
   null,
-  null,
+  "bf48d66c",
   null
   
 )
@@ -57979,19 +61207,32 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&":
-/*!************************************************************************************!*\
-  !*** ./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c& ***!
-  \************************************************************************************/
+/***/ "./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css&":
+/*!**************************************************************************************************************!*\
+  !*** ./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css& ***!
+  \**************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_14_0_rules_0_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_style_index_0_id_bf48d66c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css& */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-14[0].rules[0].use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=style&index=0&id=bf48d66c&scoped=true&lang=css&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&scoped=true&":
+/*!************************************************************************************************!*\
+  !*** ./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&scoped=true& ***!
+  \************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_template_id_bf48d66c___WEBPACK_IMPORTED_MODULE_0__.render),
-/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_template_id_bf48d66c___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_template_id_bf48d66c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_template_id_bf48d66c_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_template_id_bf48d66c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Header.vue?vue&type=template&id=bf48d66c& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&");
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Header_vue_vue_type_template_id_bf48d66c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Header.vue?vue&type=template&id=bf48d66c&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/elements/Header.vue?vue&type=template&id=bf48d66c&scoped=true&");
 
 
 /***/ }),
@@ -58632,7 +61873,18 @@ var routes = [{
 }];
 var router = new vue_router__WEBPACK_IMPORTED_MODULE_9__["default"]({
   mode: 'history',
-  routes: routes
+  routes: routes,
+  scrollBehavior: function scrollBehavior(to, from, savedPosition) {
+    // Предотвращаем автоматический скролл при навигации
+    if (savedPosition) {
+      return savedPosition;
+    } else {
+      return {
+        x: 0,
+        y: 0
+      };
+    }
+  }
 });
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (router);
 

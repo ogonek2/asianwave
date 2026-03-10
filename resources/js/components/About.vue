@@ -31,7 +31,9 @@
                 </li>
             </ul>
         </nav>
-        <component :is="currentComponent" />
+        <keep-alive :include="['About', 'Organizers', 'Jury', 'Partners', 'Shops', 'Schedules', 'Prices', 'LectureSchedules']">
+            <component :is="currentComponent" />
+        </keep-alive>
     </div>
 </template>
 
